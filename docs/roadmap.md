@@ -2,7 +2,8 @@
 
 What will be built and in which order. The reasons behind it are in the [vision](vision.md).
 
-- **Status:** done, in progress or pending. A story is done when it is merged into `develop`.
+- **Status:** done, in progress or pending. A story is done when it is merged into `develop`, and that day is its closing date.
+- **Website:** `site/` shows the same stories, statuses and dates. Update both together.
 - **To be defined:** the idea is agreed, but its details are not. It needs grooming before its `spec.md`.
 - Blocks are done in order. Their stories may be split further during grooming.
 
@@ -10,26 +11,28 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 ### 1. AI harness
 
-| Story | Content | Status |
-|---|---|---|
-| `AI-01` | Agents, skills and shared rules | Done |
-| `AI-02` | Agent limits and protection of secret files | Done |
-| `AI-03` | Vision and roadmap | In progress |
-| `WEB-01` | First simple version of the project website | Pending |
+| Story | Content | Status | Closed | In `main` |
+|---|---|---|---|---|
+| `AI-01` | Agents, skills and shared rules | Done | 2026-12-31 | No |
+| `AI-02` | Agent limits and protection of secret files | Done | 2026-12-31 | No |
+| `AI-03` | Vision and roadmap | Done | 2026-12-31 | No |
+| `WEB-01` | First simple version of the project website | In progress | - | No |
+
+The four stories go to `main` together once `WEB-01` is merged into `develop`.
 
 ### 2. App scaffold
 
-| Story | Content | Status |
-|---|---|---|
-| `APP-01` | Scaffold: the minimum Android project that builds and runs, with its basic module structure | Pending |
+| Story | Content | Status | Closed | In `main` |
+|---|---|---|---|---|
+| `APP-01` | Scaffold: the minimum Android project that builds and runs, with its basic module structure | Pending | - | No |
 
 ### 3. Design System
 
-| Story | Content | Status |
-|---|---|---|
-| `DS-01` | Brand document: a visual document with the colors, fonts, sizes, spacing, shapes and icon style, the way to tell modules apart and where the cyberpunk effects are allowed. The rest of the Design System derives from it | Pending |
-| `DS-02` | Atoms: basic elements, such as texts, buttons, text inputs, labels and tags | Pending |
-| `DS-03` | Molecules: components that reuse the atoms, such as section titles and error screens | Pending |
+| Story | Content | Status | Closed | In `main` |
+|---|---|---|---|---|
+| `DS-01` | Brand document: a visual document with the colors, fonts, sizes, spacing, shapes and icon style, the way to tell modules apart and where the cyberpunk effects are allowed. The rest of the Design System derives from it | Pending | - | No |
+| `DS-02` | Atoms: basic elements, such as texts, buttons, text inputs, labels and tags | Pending | - | No |
+| `DS-03` | Molecules: components that reuse the atoms, such as section titles and error screens | Pending | - | No |
 
 There is only one theme: dark.
 
