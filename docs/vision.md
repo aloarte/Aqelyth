@@ -20,6 +20,7 @@ A cyberpunk device or personal agent: retro-futuristic, but sober. The style nev
 - **The user owns the data.** Backups are encrypted files that the user keeps. They do not depend on Firebase.
 - **Modules first, connections later.** Each module is useful on its own. Showing data from several modules together comes once there are enough of them.
 - **One theme.** The app is always dark. There is no light theme.
+- **Portrait and landscape.** Every screen is designed for both orientations and is fully usable in both. The app never locks the orientation. The target phone is a Samsung Galaxy S25; foldables and tablets do not need their own designs.
 - **Accessibility is a standard.** Every screen meets it, even though the user does not need it.
 
 ## What it is not
