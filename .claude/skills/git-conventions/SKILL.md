@@ -22,6 +22,11 @@ Prepare the branch name, commit message and PR text for the stakeholder, who run
   - `web`: project website
 - Acceptance criteria are numbered within their story: `DS-01.3` is the third criterion of `DS-01`.
 
+## Commits
+
+- Messages follow `type(code-number-description): summary`, for example `feat(ai-01-harness): agents definition and initial skills`.
+- The part in brackets matches the branch name.
+
 ## Pull requests
 
 - PRs target `develop`.

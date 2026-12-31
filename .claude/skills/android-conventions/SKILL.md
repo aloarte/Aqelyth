@@ -7,7 +7,7 @@ description: Stack, module structure, architecture, MVI and code style for Aqely
 
 ## Stack
 
-- Kotlin, Jetpack Compose, Coroutines and Flow, Hilt, Room.
+- Kotlin, Jetpack Compose, Coroutines and Flow, Hilt, Room, Navigation 3.
 - Gradle with a version catalog: declare every dependency and version in `gradle/libs.versions.toml`.
 - Gradle convention plugins in `build-logic/`: put build configuration shared by several modules there, never copied between modules.
 - Retrofit, only when a feature needs to consume an API.
@@ -24,7 +24,8 @@ Follow SOLID and Clean Architecture through these rules.
   - `feature/<name>/domain`: models, use cases and repository interfaces. Pure Kotlin, with no Android dependencies.
   - `feature/<name>/data`: repository implementations, data sources and database. Depends on `domain`.
 - Shared code lives in `core`:
-  - `core/common`: errors, results and the MVI base.
+  - `core/common`: errors and results. Pure Kotlin, with no Android dependencies.
+  - `core/ui`: shared Compose utilities that draw nothing, such as `ObserveEvents`. Visual components go in `core/designsystem`.
   - `core/designsystem`: theme, tokens and shared components.
   - `core/insights`: contract for sharing data between features. Create it only when a feature first needs it.
 - A feature never depends on another feature.
@@ -40,14 +41,15 @@ Follow SOLID and Clean Architecture through these rules.
 
 ## Presentation
 
-- Every screen follows strict MVI, built on our own base in `core/common`. Do not add an MVI library.
-- The UI only sends intents; it never changes state directly.
+- Every screen follows MVI. Do not add an MVI library.
+- The UI only sends actions through `onAction`; it never changes state directly.
 - Each screen has a single immutable state.
-- State changes only in a pure reducer: no I/O, coroutines or other side effects.
-- The detailed contract for creating a screen is not defined yet. Until it is, ask instead of inventing one.
+- State changes only in the ViewModel, with `_state.update` and in response to an action.
+- The `compose-screen` skill defines the files of a screen and what each one does.
 
 ## Code style
 
+- Import the members of sealed types, enums and objects, and use their short name: `LoadScreen`, not `TrackersAction.LoadScreen`. If two names clash in a file, qualify only those.
 - Do not write comments, KDoc included. Clean code is understood by reading it: improve the names or the structure instead.
 - The only exceptions are a rare edge case, logic that is unavoidably convoluted, or a problem that took several attempts to solve. There, explain the reason in detail.
 - The GIVEN, WHEN and THEN markers in tests are required and do not count as comments.

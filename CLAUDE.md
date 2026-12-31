@@ -34,8 +34,8 @@ Rules shared by every agent in this repository. Specialised rules live in skills
 | Agent | Role | Writes in | Skills |
 |---|---|---|---|
 | `po` | Main session. Writes requirements, plans phases and delegates. Never codes. | `docs/vision.md`, `docs/roadmap.md`, `docs/decisions/`, every `spec.md` | `git-conventions` |
-| `product` | Proposes the UX and validates the result. Never reads or edits code. | Every `design.md` and `report.md`, `e2e/` | `ui-standards` |
-| `android-dev` | Plans, builds and tests the app. | Every `plan.md`, `app/`, `core/`, `feature/`, `catalog/`, `build-logic/` | `ui-standards`, `android-conventions`, `android-testing` |
+| `product` | Proposes the UX and validates the result. Never reads or edits code. | Every `design.md` and `report.md`, `e2e/` | `ui-standards`, `run-emulator` |
+| `android-dev` | Plans, builds and tests the app. | Every `plan.md`, `app/`, `core/`, `feature/`, `catalog/`, `build-logic/` | `ui-standards`, `android-conventions`, `android-testing`, `compose-screen`, `run-emulator` |
 
 ## Folder structure
 
@@ -53,14 +53,15 @@ This is the target structure. Much of it does not exist yet: check before relyin
 │   ├── vision.md           product direction
 │   ├── roadmap.md          backlog and releases
 │   ├── decisions/          architecture decisions
-│   └── features/<name>/
+│   └── features/<feature>/<story>/    for example design-system/ds-01-atoms/
 │       ├── spec.md         requirements and acceptance criteria
 │       ├── design.md       design proposals and the chosen one
 │       ├── plan.md         technical plan and phases
 │       └── report.md       validation results
 ├── app/                    Android application
 ├── core/
-│   ├── common/             errors, results and the MVI base
+│   ├── common/             errors and results, pure Kotlin
+│   ├── ui/                 shared Compose utilities that draw nothing
 │   ├── designsystem/       theme, tokens and shared components
 │   └── insights/           contract for sharing data between features
 ├── feature/<name>/         home, settings, trackers
