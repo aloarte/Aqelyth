@@ -30,7 +30,7 @@ Prepare the branch name, commit message and PR text for the stakeholder, who run
 ## Pull requests
 
 - PRs target `develop`.
-- Titles follow `type(code): CODE-number Description`, for example `feat(ds): DS-01 Atoms`.
+- Titles use the same format as commits, for example `feat(ds-01-atoms): buttons, text and icons`.
 - The description links the spec and lists the acceptance criteria that the PR covers.
 
 ## Releases

@@ -35,7 +35,7 @@ Rules shared by every agent in this repository. Specialised rules live in skills
 |---|---|---|---|
 | `po` | Main session. Writes requirements, plans phases and delegates. Never codes. | `docs/vision.md`, `docs/roadmap.md`, `docs/decisions/`, every `spec.md` | `git-conventions` |
 | `product` | Proposes the UX and validates the result. Never reads or edits code. | Every `design.md` and `report.md`, `e2e/` | `ui-standards`, `run-emulator` |
-| `android-dev` | Plans, builds and tests the app. | Every `plan.md`, `app/`, `core/`, `feature/`, `catalog/`, `build-logic/` | `ui-standards`, `android-conventions`, `android-testing`, `compose-screen`, `run-emulator` |
+| `android-dev` | Plans, builds and tests the app. | Every `plan.md`, `app/`, `core/`, `feature/`, `catalog/`, `build-logic/`, `gradle/`, the Gradle files in the root and the detekt configuration | `ui-standards`, `android-conventions`, `android-testing`, `compose-screen`, `run-emulator` |
 
 ## Folder structure
 
