@@ -32,7 +32,7 @@ Write no code in this assignment.
 
 ## Assignment: implement a phase
 
-1. Read `plan.md` and check that the phase has no open decisions. If it has any, stop and return them.
+1. Read `plan.md`, `spec.md` and the chosen design in `design.md` if the story has one. If the phase fixes a validation failure, read `report.md` too. If the phase has open decisions, stop and return them.
 2. Implement only that phase, together with its tests. Report any unrelated problem you find instead of fixing it.
 3. If you need to test a path that no acceptance criterion describes, write the test and report the path as a possible missing criterion.
 4. Run the build, the tests, the coverage check and detekt. If you need an emulator, load the `run-emulator` skill first.
