@@ -11,6 +11,9 @@ Prepare the branch name, commit message and PR text for the stakeholder, who run
 
 - One story = one branch = one PR.
 - Branches start from `develop` and follow `type/code-number-description`, for example `feat/ds-01-atoms`.
+  - `ds-01` is the story: its code and number, as listed in `docs/roadmap.md`.
+  - `atoms` is a short description of what the story defines.
+  - The names in these examples only show the format. Take the real number and content from the roadmap.
 - Types: `feat`, `fix`, `refactor`, `docs`, `chore`.
 - Codes:
   - `ai`: AI harness

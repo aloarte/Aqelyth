@@ -11,7 +11,7 @@
 
 Render the previews of `core/designsystem` to PNG with Roborazzi. `product` opens only those images.
 
-- It is set up in the first Design System story, not before.
+- It is set up in `DS-02`, the first Design System story with code, not before.
 - It applies only to `core/designsystem`. The previews of screens and of components that belong to a feature are not rendered.
 
 ## To confirm in the technical plan
