@@ -24,7 +24,7 @@
 
   <section id="overview">
     <ul class="grid figures">
-      <li class="card"><strong>3</strong> Stories done</li>
+      <li class="card"><strong>4</strong> Stories done</li>
       <li class="card"><strong>1</strong> In progress</li>
       <li class="card"><strong>4</strong> Pending</li>
       <li class="card"><strong>11</strong> Blocks in the backlog</li>
@@ -35,12 +35,12 @@
         <h2>Progress by block</h2>
         <ul>
           <li>
-            <div class="line"><span>AI harness</span> <span class="muted">3 of 4 done</span></div>
-            <div class="bar"><span class="bar-done" style="width: 75%"></span><span class="bar-progress" style="width: 25%"></span></div>
+            <div class="line"><span>AI harness</span> <span class="muted">4 of 4 done</span></div>
+            <div class="bar"><span class="bar-done" style="width: 100%"></span></div>
           </li>
           <li>
-            <div class="line"><span>App scaffold</span> <span class="muted">0 of 1 done</span></div>
-            <div class="bar"></div>
+            <div class="line"><span>App scaffold</span> <span class="muted">0 of 2 done</span></div>
+            <div class="bar"><span class="bar-progress" style="width: 50%"></span></div>
           </li>
           <li>
             <div class="line"><span>Design System</span> <span class="muted">0 of 3 done</span></div>
@@ -53,6 +53,7 @@
       <div class="card">
         <h2>Latest closed</h2>
         <ul>
+          <li><span class="code">WEB-01</span> Project website<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
           <li><span class="code">AI-03</span> Vision and roadmap<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
           <li><span class="code">AI-02</span> Agent limits<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
           <li><span class="code">AI-01</span> Agents and shared rules<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
@@ -62,8 +63,8 @@
       <div class="card">
         <h2>Now and next</h2>
         <ul>
-          <li class="line"><span><span class="code">WEB-01</span> Project website</span> <span class="status progress">In progress</span></li>
-          <li class="line"><span><span class="code">APP-01</span> Scaffold</span> <span class="status">Pending</span></li>
+          <li class="line"><span><span class="code">APP-01</span> Scaffold</span> <span class="status progress">In progress</span></li>
+          <li class="line"><span><span class="code">APP-02</span> Basic CI and extras</span> <span class="status">Pending</span></li>
           <li class="line"><span><span class="code">DS-01</span> Brand document</span> <span class="status">Pending</span></li>
         </ul>
       </div>
@@ -104,55 +105,61 @@
       <details open>
         <summary class="row">
           <span class="epic">AI harness</span>
-          <span><span class="status progress">In progress</span></span>
-          <span class="bar"><span class="bar-done" style="width: 75%"></span><span class="bar-progress" style="width: 25%"></span></span>
-          <span>3 / 4</span>
-          <span class="muted">Not yet</span>
+          <span><span class="status done">Done</span></span>
+          <span class="bar"><span class="bar-done" style="width: 100%"></span></span>
+          <span>4 / 4</span>
+          <time datetime="2026-12-31">31 Dec 2026</time>
           <span class="branches">
-            <span class="ring" style="--green-end: 75%; --red-end: 75%">develop 3/4</span>
-            <span class="ring" style="--green-end: 0%; --red-end: 75%">main 0/4</span>
+            <span class="ring" style="--green-end: 100%; --red-end: 100%">develop 4/4</span>
+            <span class="ring" style="--green-end: 100%; --red-end: 100%">main 4/4</span>
           </span>
         </summary>
         <div class="row story">
           <div><span class="code">AI-01</span> Agents and shared rules <span class="description">Defines the AI agents that work on the project, the rules they share and the skills they follow.</span></div>
           <span><span class="status done">Done</span></span>
           <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
-          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot yes">In main</span></span>
         </div>
         <div class="row story">
           <div><span class="code">AI-02</span> Agent limits <span class="description">Adds automatic checks that help keep each agent in its own area, and protects secret files.</span></div>
           <span><span class="status done">Done</span></span>
           <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
-          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot yes">In main</span></span>
         </div>
         <div class="row story">
           <div><span class="code">AI-03</span> Vision and roadmap <span class="description">Writes down what the app is, what it is not and in which order it will be built.</span></div>
           <span><span class="status done">Done</span></span>
           <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
-          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot yes">In main</span></span>
         </div>
         <div class="row story">
           <div><span class="code">WEB-01</span> Project website <span class="description">The first version of this page.</span></div>
+          <span><span class="status done">Done</span></span>
+          <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot yes">In main</span></span>
+        </div>
+      </details>
+
+      <details open>
+        <summary class="row">
+          <span class="epic">App scaffold</span>
+          <span><span class="status progress">In progress</span></span>
+          <span class="bar"><span class="bar-progress" style="width: 50%"></span></span>
+          <span>0 / 2</span>
+          <span class="muted">Not yet</span>
+          <span class="branches">
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">develop 0/2</span>
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">main 0/2</span>
+          </span>
+        </summary>
+        <div class="row story">
+          <div><span class="code">APP-01</span> Scaffold <span class="description">The minimum Android project that builds and runs, with a greeting screen.</span></div>
           <span><span class="status progress">In progress</span></span>
           <span class="closed muted">Not yet</span>
           <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
         </div>
-      </details>
-
-      <details>
-        <summary class="row">
-          <span class="epic">App scaffold</span>
-          <span><span class="status">Pending</span></span>
-          <span class="bar"></span>
-          <span>0 / 1</span>
-          <span class="muted">Not yet</span>
-          <span class="branches">
-            <span class="ring" style="--green-end: 0%; --red-end: 0%">develop 0/1</span>
-            <span class="ring" style="--green-end: 0%; --red-end: 0%">main 0/1</span>
-          </span>
-        </summary>
         <div class="row story">
-          <div><span class="code">APP-01</span> Scaffold <span class="description">The minimum Android project that builds and runs, with its basic module structure.</span></div>
+          <div><span class="code">APP-02</span> Basic CI and extras <span class="description">Automatic checks on GitHub for every change, and some extras to be defined.</span></div>
           <span><span class="status">Pending</span></span>
           <span class="closed muted">Not yet</span>
           <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
