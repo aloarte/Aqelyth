@@ -13,18 +13,19 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `AI-01` | Agents, skills and shared rules | Done | 2026-12-31 | No |
-| `AI-02` | Agent limits and protection of secret files | Done | 2026-12-31 | No |
-| `AI-03` | Vision and roadmap | Done | 2026-12-31 | No |
-| `WEB-01` | First simple version of the project website | In progress | - | No |
-
-The four stories go to `main` together once `WEB-01` is merged into `develop`.
+| `AI-01` | Agents, skills and shared rules | Done | 2026-12-31 | Yes |
+| `AI-02` | Agent limits and protection of secret files | Done | 2026-12-31 | Yes |
+| `AI-03` | Vision and roadmap | Done | 2026-12-31 | Yes |
+| `WEB-01` | First simple version of the project website | Done | 2026-12-31 | Yes |
 
 ### 2. App scaffold
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `APP-01` | Scaffold: the minimum Android project that builds and runs, with its basic module structure | Pending | - | No |
+| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | In progress | - | No |
+| `APP-02` | Basic CI on GitHub, and some extras to be defined | Pending | - | No |
+
+`APP-01` progress: phase 1 (app structure) reviewed by the stakeholder. Next is phase 2 (detekt and coverage), with the version of detekt already [decided](decisions/002-detekt-alpha-version.md).
 
 ### 3. Design System
 
@@ -35,6 +36,8 @@ The four stories go to `main` together once `WEB-01` is merged into `develop`.
 | `DS-03` | Molecules: components that reuse the atoms, such as section titles and error screens | Pending | - | No |
 
 There is only one theme: dark.
+
+Every component and screen works in portrait and landscape, from the Design System onwards. Each `design.md` shows both orientations, and each `spec.md` that defines a screen has acceptance criteria for landscape.
 
 Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 
