@@ -10,6 +10,7 @@ These standards apply to every design, implementation and validation.
 ## Design System
 
 - The Design System, in `core/designsystem`, is the only source of colors, typography and dimensions. Never use a value that it does not define.
+- `docs/designsystem/` records the approved decisions about fonts, sizes, colors and the rest of the Design System. `core/designsystem` implements them. If they differ, report it.
 - If a design needs a new value or shared component, propose it as a change to the Design System.
 - A component belongs to its feature until a second feature needs it; then it moves to the Design System.
 - Every UI component and screen has a preview (`@Preview` in Compose), so it can be seen without running the app.

@@ -43,6 +43,12 @@ fun `GIVEN a pending tracker WHEN it is toggled THEN it is done`() {
 - Exclude only generated code, `@Preview` functions and Hilt configuration.
 - Exclude the preview function itself, never its whole file or the composable it shows.
 
+## Preview images
+
+- Render the previews of `core/designsystem` to PNG with Roborazzi, so that `product` can compare them with the design.
+- Set it up in the first Design System story, not before.
+- Use it only in `core/designsystem`. Never render the previews of screens or of components that belong to a feature.
+
 ## Before handing over a phase
 
 - All tests pass.
