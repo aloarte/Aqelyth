@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aqelyth, a modular personal app for Android: what it is and how the project is going.">
+  <title>Aqelyth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Aqelyth</h1>
+  <span class="muted">A modular personal app for Android</span>
+</header>
+
+<main class="tabs">
+  <input type="radio" name="tab" id="tab-overview" checked>
+  <label for="tab-overview">Overview</label>
+  <input type="radio" name="tab" id="tab-stories">
+  <label for="tab-stories">Stories</label>
+  <input type="radio" name="tab" id="tab-backlog">
+  <label for="tab-backlog">Backlog</label>
+
+  <section id="overview">
+    <ul class="grid figures">
+      <li class="card"><strong>3</strong> Stories done</li>
+      <li class="card"><strong>1</strong> In progress</li>
+      <li class="card"><strong>4</strong> Pending</li>
+      <li class="card"><strong>11</strong> Blocks in the backlog</li>
+    </ul>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Progress by block</h2>
+        <ul>
+          <li>
+            <div class="line"><span>AI harness</span> <span class="muted">3 of 4 done</span></div>
+            <div class="bar"><span class="bar-done" style="width: 75%"></span><span class="bar-progress" style="width: 25%"></span></div>
+          </li>
+          <li>
+            <div class="line"><span>App scaffold</span> <span class="muted">0 of 1 done</span></div>
+            <div class="bar"></div>
+          </li>
+          <li>
+            <div class="line"><span>Design System</span> <span class="muted">0 of 3 done</span></div>
+            <div class="bar"></div>
+          </li>
+          <li class="muted">Home and Trackers, also part of version 1.0, have no stories yet.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Latest closed</h2>
+        <ul>
+          <li><span class="code">AI-03</span> Vision and roadmap<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
+          <li><span class="code">AI-02</span> Agent limits<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
+          <li><span class="code">AI-01</span> Agents and shared rules<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Now and next</h2>
+        <ul>
+          <li class="line"><span><span class="code">WEB-01</span> Project website</span> <span class="status progress">In progress</span></li>
+          <li class="line"><span><span class="code">APP-01</span> Scaffold</span> <span class="status">Pending</span></li>
+          <li class="line"><span><span class="code">DS-01</span> Brand document</span> <span class="status">Pending</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What it is</h2>
+        <p>Aqelyth will bring together the things its user wants to record and look back on: habits, mood, pets, food, sport and leisure. Each area is a module, and all of them live in one app that looks like a simple, retro-futuristic device.</p>
+        <p>It is made for one person, its owner, and it will not be published on the Play Store. There is no app to install yet.</p>
+      </div>
+
+      <div class="card">
+        <h2>How it is built</h2>
+        <p>One person owns the project, makes every decision and reviews all the work. Three AI agents help:</p>
+        <ul>
+          <li><strong>Product Owner:</strong> turns ideas into requirements, plans the work and keeps this page up to date.</li>
+          <li><strong>Product:</strong> proposes how the app should look and work, and checks the result.</li>
+          <li><strong>Android developer:</strong> plans, builds and tests the app.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <p class="muted">A story is done when it is merged into <strong>develop</strong>, the working branch. Finished blocks then move to <strong>main</strong>, the stable one. Green: merged. Red: waiting to reach main. Grey: not merged yet.</p>
+
+    <div class="table">
+      <div class="row head">
+        <span>Block and stories</span>
+        <span>Status</span>
+        <span>Progress</span>
+        <span>Done</span>
+        <span>Closed</span>
+        <span>Branches</span>
+      </div>
+
+      <details open>
+        <summary class="row">
+          <span class="epic">AI harness</span>
+          <span><span class="status progress">In progress</span></span>
+          <span class="bar"><span class="bar-done" style="width: 75%"></span><span class="bar-progress" style="width: 25%"></span></span>
+          <span>3 / 4</span>
+          <span class="muted">Not yet</span>
+          <span class="branches">
+            <span class="ring" style="--green-end: 75%; --red-end: 75%">develop 3/4</span>
+            <span class="ring" style="--green-end: 0%; --red-end: 75%">main 0/4</span>
+          </span>
+        </summary>
+        <div class="row story">
+          <div><span class="code">AI-01</span> Agents and shared rules <span class="description">Defines the AI agents that work on the project, the rules they share and the skills they follow.</span></div>
+          <span><span class="status done">Done</span></span>
+          <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+        </div>
+        <div class="row story">
+          <div><span class="code">AI-02</span> Agent limits <span class="description">Adds automatic checks that help keep each agent in its own area, and protects secret files.</span></div>
+          <span><span class="status done">Done</span></span>
+          <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+        </div>
+        <div class="row story">
+          <div><span class="code">AI-03</span> Vision and roadmap <span class="description">Writes down what the app is, what it is not and in which order it will be built.</span></div>
+          <span><span class="status done">Done</span></span>
+          <time class="closed" datetime="2026-12-31">31 Dec 2026</time>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
+        </div>
+        <div class="row story">
+          <div><span class="code">WEB-01</span> Project website <span class="description">The first version of this page.</span></div>
+          <span><span class="status progress">In progress</span></span>
+          <span class="closed muted">Not yet</span>
+          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+        </div>
+      </details>
+
+      <details>
+        <summary class="row">
+          <span class="epic">App scaffold</span>
+          <span><span class="status">Pending</span></span>
+          <span class="bar"></span>
+          <span>0 / 1</span>
+          <span class="muted">Not yet</span>
+          <span class="branches">
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">develop 0/1</span>
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">main 0/1</span>
+          </span>
+        </summary>
+        <div class="row story">
+          <div><span class="code">APP-01</span> Scaffold <span class="description">The minimum Android project that builds and runs, with its basic module structure.</span></div>
+          <span><span class="status">Pending</span></span>
+          <span class="closed muted">Not yet</span>
+          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+        </div>
+      </details>
+
+      <details>
+        <summary class="row">
+          <span class="epic">Design System</span>
+          <span><span class="status">Pending</span></span>
+          <span class="bar"></span>
+          <span>0 / 3</span>
+          <span class="muted">Not yet</span>
+          <span class="branches">
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">develop 0/3</span>
+            <span class="ring" style="--green-end: 0%; --red-end: 0%">main 0/3</span>
+          </span>
+        </summary>
+        <div class="row story">
+          <div><span class="code">DS-01</span> Brand document <span class="description">Colors, fonts, sizes and icons, and the way to tell modules apart. The rest of the Design System derives from it.</span></div>
+          <span><span class="status">Pending</span></span>
+          <span class="closed muted">Not yet</span>
+          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+        </div>
+        <div class="row story">
+          <div><span class="code">DS-02</span> Atoms <span class="description">Basic elements, such as texts, buttons, text inputs, labels and tags.</span></div>
+          <span><span class="status">Pending</span></span>
+          <span class="closed muted">Not yet</span>
+          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+        </div>
+        <div class="row story">
+          <div><span class="code">DS-03</span> Molecules <span class="description">Components that reuse the atoms, such as section titles and error screens.</span></div>
+          <span><span class="status">Pending</span></span>
+          <span class="closed muted">Not yet</span>
+          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="backlog">
+    <p class="muted">Ideas in the order they are expected. They have no stories yet, so they may change.</p>
+
+    <div class="table">
+      <h2 class="group-title">Version 1.0 <span class="muted">(2)</span></h2>
+      <ul>
+        <li class="item"><span class="code">1.0</span><div>Home <span class="description">The entry point that opens each module, and the settings.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">1.0</span><div>Trackers <span class="description">Trackers created by the user, a habit tracker and the mood of the whole year.</span></div><span class="status">Pending</span></li>
+      </ul>
+    </div>
+
+    <div class="table">
+      <h2 class="group-title">Version 1.x <span class="muted">(5)</span></h2>
+      <ul>
+        <li class="item"><span class="code">1.1</span><div>Encrypted backup <span class="description">Save all the data in an encrypted file and restore it.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">1.2</span><div>Pets <span class="description">A record card for each pet, its care and a calendar of events.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">1.3</span><div>Food <span class="description">A log of what is eaten and when.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">1.4</span><div>Sport <span class="description">Running and gym sessions, with charts and statistics.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">1.5</span><div>Aggregated home <span class="description">Data from several modules together on the home.</span></div><span class="status">Pending</span></li>
+      </ul>
+    </div>
+
+    <div class="table">
+      <h2 class="group-title">Version 2.x <span class="muted">(4)</span></h2>
+      <ul>
+        <li class="item"><span class="code">2.0</span><div>AI inside the app <span class="description">To be defined.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">2.1</span><div>Leisure backlog <span class="description">Films, books, series, music and video games to enjoy, and when each one was finished.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">2.2</span><div>Board games <span class="description">The user's collection and links to related apps.</span></div><span class="status">Pending</span></li>
+        <li class="item"><span class="code">2.3</span><div>Remaining ideas <span class="description">A place for ideas that come up later.</span></div><span class="status">Pending</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>Last updated on <time datetime="2026-12-31">31 Dec 2026</time></footer>
+
+</body>
+</html>
