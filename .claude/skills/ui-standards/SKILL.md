@@ -15,12 +15,6 @@ These standards apply to every design, implementation and validation.
 - A component belongs to its feature until a second feature needs it; then it moves to the Design System.
 - Every UI component and screen has a preview (`@Preview` in Compose), so it can be seen without running the app.
 
-## Orientation
-
-- Every screen is designed, built, tested and validated in portrait and landscape. Never lock the orientation.
-- In landscape, all content and actions stay reachable, and rotating keeps what the user was doing.
-- The target phone is a Samsung Galaxy S25. Foldables and tablets do not need their own designs.
-
 ## Accessibility
 
 - Text and meaningful graphics meet WCAG AA contrast: 4.5:1 for normal text, 3:1 for large text and graphics.
