@@ -1,5 +1,6 @@
 plugins {
     id("aqelyth.android.application")
+    id("aqelyth.quality")
 }
 
 android {

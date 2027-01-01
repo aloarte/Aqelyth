@@ -1,6 +1,6 @@
 # APP-02. Quality checks and CI: technical plan
 
-- **Status:** draft, waiting for the stakeholder's approval
+- **Status:** approved
 - **Spec:** [spec.md](spec.md)
 - **Branch:** `feat/app-02-quality-ci`
 
@@ -11,7 +11,7 @@ It continues the [plan of `APP-01`](../app-01-scaffold/plan.md), which has the r
 - **Quality:** a convention plugin, `aqelyth.quality`, applies detekt and Kover to `app`. Later modules will apply the same plugin.
 - **Emulator:** one Node script with fixed subcommands. `product` can run that script and nothing else. Node is already needed by the hook.
 - **CI:** one workflow that runs the same commands as the computer, without an emulator.
-- **Blocked merges:** a GitHub ruleset that requires the CI check. The stakeholder creates it.
+- **Blocked merges:** GitHub rulesets that require the CI check. The stakeholder creates them.
 
 The only module affected is `app`, and its source code is not expected to change: with D5 applied, detekt reported no issues *(tried)*.
 
@@ -122,6 +122,7 @@ It is run as `node .claude/skills/run-emulator/scripts/emulator.mjs <subcommand>
 | APP-02.10 and APP-02.11 | Opening the app, changing each condition and restoring it, with screenshots | `product` |
 | APP-02.12 The app cannot be opened | `android-dev` breaks the build, and then the name of the emulator, on a temporary basis. `product` tries to open the app each time | `product` |
 | APP-02.13 Product keeps its limits | Tests of the hook, and a real attempt | `android-dev` and `product` |
+| APP-02.17 Product respects an open emulator | With the emulator already open, `product` validates and runs `stop`: it stays open | `product` |
 | APP-02.14 Checks after a merge | The run on `develop` after merging | Stakeholder, on GitHub |
 | APP-02.15 and APP-02.16 | The website after merging the story, and after the next change to it | Stakeholder |
 
@@ -133,7 +134,7 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 
 ### Phase 1. Website
 
-**Built, waiting for the stakeholder's review.**
+**Approved and committed.**
 
 - **Delivers:** the files marked with a 1.
 - **Criteria:** APP-02.15 and APP-02.16, which can only be checked after merging.
@@ -152,7 +153,7 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 ### Phase 3. Emulator
 
 - **Delivers:** the files marked with a 3.
-- **Criteria:** APP-02.8 and APP-02.10 to APP-02.13.
+- **Criteria:** APP-02.8, APP-02.10 to APP-02.13 and APP-02.17.
 - **Needs permission:** every file, because all of them are in `.claude/`.
 - **First step:** try `app-list`, `close` and a start from zero. If one does not work, the phase stops and the change is proposed.
 - **How to review it:** read the script and the change in the hook, run its tests, and look at the report and screenshots of `product`.
@@ -170,12 +171,13 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 The stakeholder does it on GitHub. It adds no files, unless the CI needs a correction. The order matters:
 
 1. **Push the branch and open the PR** to `develop`. The `checks` job runs and passes (APP-02.5). GitHub only accepts a check as required if it [has passed in the repository in the past seven days](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks), so the rule cannot be completed before this.
-2. **Create the rule** in Settings > Rulesets > New ruleset > New branch ruleset ([guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)):
+2. **Create two rules,** one for `develop` and one for `main`, in Settings > Rulesets > New ruleset > New branch ruleset ([guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)):
    - Enforcement status: **Active**.
    - Bypass list: **empty**, so that it also applies to the stakeholder.
-   - Target branches: `develop` and `main`.
+   - Target branches: `develop` in one rule and `main` in the other.
    - Require a pull request before merging, with **0** approvals, since nobody can approve their own PR.
-   - Require status checks to pass: add `checks`. Requiring branches to be up to date depends on [D1](#open-decisions).
+   - Require status checks to pass: add `checks`.
+   - Require branches to be up to date before merging: **on** for `develop`, as decided in [D1](#decisions), and **off** for `main`. Each release leaves a merge commit in `main` that `develop` does not have, so with it on, the next release would be blocked until `main` is merged back into `develop`.
 3. **Open the temporary PR**, from a branch that starts at this story's branch and targets `develop`. `android-dev` prepares each change, and the stakeholder pushes it:
    - A badly formatted function without tests: detekt and coverage fail.
    - A test that fails.
@@ -186,32 +188,21 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
 5. **Close the temporary PR without merging it** and delete its branch.
 6. **Merge the PR of the story.** The checks run on `develop` (APP-02.14) and the website is published (APP-02.15).
 
-## Open decisions
+## Decisions
 
-### D1. Must a PR be up to date with `develop` before merging?
-
-- **A. No.** If `develop` changes while a PR is open, the PR can still be merged. The checks after the merge would show a problem between the two.
-- **B. Yes.** The problem is found before merging, but every PR has to be updated and checked again when another one is merged first.
-
-**Recommendation: A.** One person merges, and there is normally one PR open at a time. It is one checkbox and can be changed later.
-
-### D2. Which cache does Gradle use in CI?
-
-Version 6 of `setup-gradle` offers [two](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md):
-
-- **A. Basic.** Open source, and simpler.
-- **B. Enhanced,** the default. Faster according to Gradle, but proprietary. It is free for public repositories.
-
-**Recommendation: A.** The project is small, and it is one line to change.
+| Decision | Result |
+|---|---|
+| D1. Must a PR be up to date with `develop` before merging? | Yes. The stakeholder works on one branch at a time, always from an updated `develop` |
+| D2. Which cache does Gradle use in CI? | The basic one of [`setup-gradle`](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md), which is open source. The default one is proprietary |
 
 ## Risks and known limits
 
 - **Starting the emulator from zero was not tried.** With its saved state it took 6 seconds. From zero it takes longer, and an agent's command is cut after 2 minutes by default. The script will have its own limit, and the skill will ask for a longer one.
 - **The default branch is `main`, and it limits the caches.** A PR can only use caches from [its own branch, its target and the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), and `setup-gradle` only saves on the default one unless told otherwise. The workflow will save on `develop`, so PRs to `develop` are fast after the first merge. PRs to `main` may download everything again: slower, but not a failure.
-- **The rule affects every open PR.** A PR whose code does not include `checks.yml` would wait for a check that never runs. No other PR should be open between steps 2 and 6 of phase 5.
-- **The rule also stops direct pushes** to `develop` and `main`. Everything goes through a PR.
+- **The rules affect every open PR.** A PR whose code does not include `checks.yml` would wait for a check that never runs. No other PR should be open between steps 2 and 6 of phase 5.
+- **The rules also stop direct pushes** to `develop` and `main`. Everything goes through a PR.
 - **The CI cannot be tried on this computer.** A correction may be needed after the first push.
-- **The blocked merge is shown only on `develop`.** The same rule covers `main`, where it will be seen in the next release.
+- **The blocked merge is shown only on `develop`.** The rule of `main` will be seen working in the next release.
 - **The manual run of the website workflow** needs its file in `main`, so it does not appear until the next release.
 - **`Small_Phone` is not the target phone.** It is smaller than a Galaxy S25. That is enough for the greeting, and should be reviewed before validating the Design System.
 - **The language of the device cannot be changed** by command in this emulator *(tried)*. Spanish is validated through the language of the app, as the spec says.

@@ -27,7 +27,7 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 `APP-01` was closed with its first phase. Its second one, detekt and coverage, moved to `APP-02` by decision of the stakeholder.
 
-`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is approved, with five phases in one PR and one commit per phase. Phase 1 (website) is built and waiting for the stakeholder's review and commit. Next is phase 2 (detekt and coverage). The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
+`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is approved, with five phases in one PR and one commit per phase. Phase 1 (website) is approved and committed. Phase 2 (detekt and coverage) is built and waiting for the stakeholder's review. Next is phase 3 (emulator). The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
 
 ### 3. Design System
 

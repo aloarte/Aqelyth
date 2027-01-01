@@ -161,6 +161,13 @@ APP-02.16 Update the website
   THEN the published website shows it without any manual step
 ```
 
+```
+APP-02.17 Product respects an open emulator
+  GIVEN I already have the emulator open
+  WHEN product finishes its validation
+  THEN the emulator stays open
+```
+
 ## Process
 
 - There is no design phase: the story defines no screens.
