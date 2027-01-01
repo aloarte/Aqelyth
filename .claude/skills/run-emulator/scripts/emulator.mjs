@@ -5,10 +5,12 @@ import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
-const AVD = 'Small_Phone'
+const AVD = 'Galaxy_S25'
 const APP = 'com.devalr.aqelyth'
+const LAUNCHER = 'com.google.android.apps.nexuslauncher'
 const BOOT_LIMIT_MS = 240_000
 const SETTLE_MS = 2_000
+const APP_LIST_ATTEMPTS = 3
 
 const REPOSITORY = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..')
 const APK = path.join(REPOSITORY, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
@@ -71,7 +73,7 @@ async function start() {
   emulator.unref()
   writeState({ startedPid: emulator.pid })
   await waitForBoot(emulator)
-  return 'The emulator is open.'
+  return 'The script opened the emulator.'
 }
 
 async function waitForBoot(startedEmulator) {
@@ -109,10 +111,22 @@ function close() {
 }
 
 async function showAppList() {
-  change('input', 'keyevent', 'KEYCODE_HOME')
-  await sleep(SETTLE_MS)
-  change('input', 'keyevent', 'KEYCODE_ALL_APPS')
-  return 'The list of apps is open.'
+  for (let attempt = 1; attempt <= APP_LIST_ATTEMPTS; attempt++) {
+    // KEYCODE_ALL_APPS closes the list if it is already open, and may leave it closed if the home screen is still loading.
+    // That is why every attempt starts from the home screen and checks the result.
+    change('input', 'keyevent', 'KEYCODE_HOME')
+    await sleep(SETTLE_MS)
+    change('input', 'keyevent', 'KEYCODE_ALL_APPS')
+    await sleep(SETTLE_MS)
+    if (isAppListOpen()) return 'The list of apps is open.'
+  }
+  throw new Error('The list of apps could not be opened.')
+}
+
+function isAppListOpen() {
+  const focusedWindow = change('dumpsys', 'window').match(/mCurrentFocus=(.*)/)?.[1] ?? ''
+  const isListState = /^\s*mState:AllApps\s*$/m.test(change('dumpsys', 'activity', LAUNCHER))
+  return focusedWindow.includes(LAUNCHER) && isListState
 }
 
 async function takeScreenshot(name) {

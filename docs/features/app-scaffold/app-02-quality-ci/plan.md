@@ -79,7 +79,7 @@ It is run as `node .claude/skills/run-emulator/scripts/emulator.mjs <subcommand>
 
 | Subcommand | What it does |
 |---|---|
-| `start` | Starts `Small_Phone` and waits until Android has finished booting. If it is already running, it uses it |
+| `start` | Starts `Galaxy_S25` and waits until Android has finished booting. If it is already running, it uses it |
 | `install` | Builds the app and installs it |
 | `open`, `close` | Opens or closes the app |
 | `app-list` | Shows the list of apps, needed for APP-01.1 |
@@ -91,7 +91,7 @@ It is run as `node .claude/skills/run-emulator/scripts/emulator.mjs <subcommand>
 | `reset` | Restores the settings that the script found |
 | `stop` | Runs `reset`, and closes the emulator only if the script started it |
 
-- `Small_Phone` is the only emulator on this computer with Android 17.
+- `Galaxy_S25` was created by the stakeholder with the screen of the target phone, 1080 x 2340, and Android 17.
 - It starts without saving its state on exit, so the stakeholder's saved state is not overwritten.
 - It finds the SDK through the user's `LOCALAPPDATA` folder, so no personal path is written in the repository.
 - Screenshots go to a fixed folder outside the repository.
@@ -206,6 +206,6 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
 - **The CI cannot be tried on this computer.** A correction may be needed after the first push.
 - **The blocked merge is shown only on `develop`.** The rule of `main` will be seen working in the next release.
 - **The manual run of the website workflow** needs its file in `main`, so it does not appear until the next release.
-- **`Small_Phone` is not the target phone.** It is smaller than a Galaxy S25. That is enough for the greeting, and should be reviewed before validating the Design System.
+- **`Galaxy_S25` is not a real Samsung.** It has the size of its screen, but the Android of Google, without the changes that Samsung makes.
 - **The language of the device cannot be changed** by command in this emulator *(tried)*. Spanish is validated through the language of the app, as the spec says.
 - **Maestro is not used.** Its command is not installed, and there is nothing to interact with yet.

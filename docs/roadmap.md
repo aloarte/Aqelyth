@@ -27,7 +27,7 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 `APP-01` was closed with its first phase. Its second one, detekt and coverage, moved to `APP-02` by decision of the stakeholder.
 
-`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is approved, with five phases in one PR and one commit per phase. Phase 1 (website) is approved and committed. Phase 2 (detekt and coverage) is approved. Phase 3 (emulator) is built and waiting for the stakeholder's review. Next, `product` tries the script, and then comes phase 4 (CI). The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
+`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is approved, with five phases in one PR and one commit per phase. Phase 1 (website) is approved and committed. Phase 2 (detekt and coverage) is approved. Phase 3 (emulator) is approved and committed, and `product` is validating it together with the criteria of `APP-01`. Next is phase 4 (CI). The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
 
 ### 3. Design System
 
@@ -40,6 +40,8 @@ What will be built and in which order. The reasons behind it are in the [vision]
 There is only one theme: dark.
 
 Every component and screen works in portrait and landscape, from the Design System onwards. Each `design.md` shows both orientations, and each `spec.md` that defines a screen has acceptance criteria for landscape.
+
+Components and screens are validated in an emulator with the size of a Galaxy S25, which the stakeholder has already created. The emulator script changes to it in `APP-02`.
 
 Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 
