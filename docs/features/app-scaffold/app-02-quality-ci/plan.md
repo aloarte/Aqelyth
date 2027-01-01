@@ -167,35 +167,32 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 
 ### Phase 4. CI
 
-**Built, waiting for the stakeholder's review.**
+**Approved, committed and seen working on GitHub.**
 
 - **Delivers:** `checks.yml`.
 - **Criteria:** APP-02.5. It prepares APP-02.6, APP-02.7, APP-02.9 and APP-02.14.
 - **Done:** the workflow is valid against the public schema, and its commands pass on this computer in the same order.
-- **How to review it:** read the workflow. It can only be seen working in phase 5.
+- **How to review it:** read the workflow.
 - **Proposed commit:** `feat(app-02-quality-ci): checks on every pull request`
 
 ### Phase 5. GitHub rule and validation
 
-The stakeholder does it on GitHub. It adds no files, unless the CI needs a correction. The order matters:
+**Done by the stakeholder on GitHub, except the automatic update of the website (APP-02.16),** which will be seen when the closing PR is merged.
 
-1. **Push the branch and open the PR** to `develop`. The `checks` job runs and passes (APP-02.5). GitHub only accepts a check as required if it [has passed in the repository in the past seven days](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks), so the rule cannot be completed before this.
-2. **Create two rules,** one for `develop` and one for `main`, in Settings > Rulesets > New ruleset > New branch ruleset ([guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)):
-   - Enforcement status: **Active**.
-   - Bypass list: **empty**, so that it also applies to the stakeholder.
-   - Target branches: `develop` in one rule and `main` in the other.
-   - Require a pull request before merging, with **0** approvals, since nobody can approve their own PR.
-   - Require status checks to pass: add `checks`, which is the name of the job. The PR shows it as `Checks / checks`.
-   - Require branches to be up to date before merging: **on** for `develop`, as decided in [D1](#decisions), and **off** for `main`. Each release leaves a merge commit in `main` that `develop` does not have, so with it on, the next release would be blocked until `main` is merged back into `develop`.
-3. **Open the temporary PR**, from a branch that starts at this story's branch and targets `develop`. `android-dev` prepares each change, and the stakeholder pushes it:
-   - A badly formatted function without tests: detekt and coverage fail.
-   - A test that fails.
-   - Code that does not build.
+1. **PR of the story.** The checks passed (APP-02.5) and it was merged before the rules existed. The run on `develop` passed (APP-02.14) and the website was published (APP-02.15).
+2. **Two rulesets:**
+   - One for `develop` and `main`: requires a PR and the check `checks`, which is the name of the job.
+   - Another only for `develop`: also requires the PR to be up to date, as decided in [D1](#decisions). It leaves out `main` because each release leaves a merge commit there that `develop` does not have, and that would block the next release.
+3. **Temporary PR,** from a branch created from `develop` after the merge. It is closed without merging and its branch is deleted.
 
-   Each time, the PR shows which step failed (APP-02.6) and GitHub does not allow the merge (APP-02.9).
-4. **Push the correction** to the temporary PR. The checks run again and pass (APP-02.7).
-5. **Close the temporary PR without merging it** and delete its branch.
-6. **Merge the PR of the story.** The checks run on `develop` (APP-02.14) and the website is published (APP-02.15).
+| Push to the temporary PR | Build | Tests | Coverage | Style and quality |
+|---|---|---|---|---|
+| Badly formatted function without tests | Green | Green | Red | Red |
+| The function is removed, and a test that fails is added | Green | Red | Red | Green |
+
+- **APP-02.6 and APP-02.9:** each failure was red in the expected steps, and GitHub blocked the merge.
+- **APP-02.7:** *Style and quality* went from red to green when the second push removed the first failure, so a correction is checked again. The temporary PR was never completely green.
+- **Code that does not build** was not pushed. The stakeholder accepted it as validated, because it always makes *Build* fail.
 
 ## Decisions
 
@@ -208,10 +205,8 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
 
 - **Starting the emulator can be slow.** It took 24 seconds from zero and 3 to 6 with its saved state *(tried)*, but an agent's command is cut after 2 minutes by default. The script waits up to 4 minutes, and the skill asks for a longer limit.
 - **The default branch is `main`, and it limits the caches.** A PR can only use caches from [its own branch, its target and the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), and `setup-gradle` only saves on the default one unless told otherwise. The workflow saves Gradle's cache only on `develop`, so PRs to `develop` are fast after the first merge. The basic cache starts empty again when a version or a Gradle file changes. PRs to `main` may download everything again: slower, but not a failure.
-- **The rules affect every open PR.** A PR whose code does not include `checks.yml` would wait for a check that never runs. No other PR should be open between steps 2 and 6 of phase 5.
 - **The rules also stop direct pushes** to `develop` and `main`. Everything goes through a PR.
-- **The CI cannot be tried on this computer.** A correction may be needed after the first push.
-- **The blocked merge is shown only on `develop`.** The rule of `main` will be seen working in the next release.
+- **The blocked merge has been seen only on `develop`.** The rule of `main` will be seen working in the next release.
 - **The manual run of the website workflow** needs its file in `main`, so it does not appear until the next release.
 - **`Galaxy_S25` is not a real Samsung.** It has the size of its screen, but the Android of Google, without the changes that Samsung makes.
 - **The language of the device cannot be changed** by command in this emulator *(tried)*. Spanish is validated through the language of the app, as the spec says.
