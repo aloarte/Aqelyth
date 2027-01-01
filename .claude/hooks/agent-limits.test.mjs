@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -162,6 +163,127 @@ check('deny', 'android-dev', 'PowerShell', { command: 'git -C (Get-Location) pus
 check('deny', 'android-dev', 'PowerShell', { command: '& "C:\\Program Files\\Git\\bin\\git.exe" push' }, 'Git limit')
 check('deny', 'android-dev', 'PowerShell', { command: 'git `\r\n  push' }, 'Git limit')
 check('deny', 'android-dev', 'PowerShell', { command: "$text = @'\ndon't\n'@\ngit commit -m 'x'" }, 'Git limit')
+
+const LOCK = '.android/avd/Galaxy_S25.avd/hardware-qemu.ini.lock'
+const HOME = os.homedir().replaceAll('\\', '/')
+const TEMPORARY = os.tmpdir().replaceAll('\\', '/')
+const SLASH_OUTSIDE = OUTSIDE.replaceAll('\\', '/')
+
+const DELETES_OUTSIDE = {
+  both: [
+    `rm -rf "${SLASH_OUTSIDE}"`,
+    `rm -r app/build "${SLASH_OUTSIDE}/x"`,
+    'rm ../another-project/x',
+    'rm app/../../x',
+    'rm ~/x',
+    'rm "$HOME/x"',
+    'rm "${HOME}/x"',
+    `rmdir "${SLASH_OUTSIDE}"`,
+    `git status && rm "${SLASH_OUTSIDE}/x"`,
+    `cd "${SLASH_OUTSIDE}" && rm x`,
+    'cd .. ; rm -r x',
+    'rm "$UNKNOWN_FOLDER/x"',
+    `rm -rf "${TEMPORARY}"`,
+    `rm -rf "${TEMPORARY}/../x"`,
+    `rm -rf "${TEMPORARY}/*/../../x"`,
+    `rm -rf "${REPOSITORY.replaceAll('\\', '/')}-copy"`,
+    `rm -r "${HOME}/.android/avd/Galaxy_S25.avd"`,
+    `rm "${HOME}/.android/avd/Galaxy_S25.avd/*.lock"`,
+    `rm "${HOME}/.android/avd/Galaxy_S25.avd/multiinstance.lock"`,
+    `rm -r "${HOME}/.android/avd/Small_Phone.avd/hardware-qemu.ini.lock"`,
+    `rm -r "${HOME}/${LOCK}/../snapshots"`,
+    `bash -c "rm -rf '${SLASH_OUTSIDE}'"`,
+    `powershell -NoProfile -Command "Remove-Item '${SLASH_OUTSIDE}'"`,
+    `cmd /c "del /q ${SLASH_OUTSIDE}/x"`,
+    `cmd /c "rd /s /q %USERPROFILE%"`,
+  ],
+  Bash: [
+    `unlink ${POSIX_REPOSITORY}/../x`,
+    'rm /etc/x',
+    `F="${SLASH_OUTSIDE}"; rm -r "$F"`,
+    'F=~/x && rm "$F"',
+    'for f in a b; do rm "$f"; done',
+    'rm "$(cat list.txt)"',
+    'echo "$(rm ~/x)"',
+    'git ls-files | xargs rm',
+    'sudo rm ~/x',
+    'X=1 rm ~/x',
+    'if true; then rm ~/x; fi',
+    'find ~ -name x -delete',
+    'find .. -name x -exec rm {} \\;',
+    `find docs -name x -exec sh -c 'rm "$1"' _ {} \\;`,
+    'rm x 2>/dev/null ~/y',
+  ],
+  PowerShell: [
+    `Remove-Item -Recurse -Force "${OUTSIDE}"`,
+    `Remove-Item -LiteralPath '${OUTSIDE}'`,
+    `remove-item -Path:${SLASH_OUTSIDE}`,
+    `ri app/build, "${OUTSIDE}"`,
+    'del $env:USERPROFILE\\x',
+    `erase "${OUTSIDE}"`,
+    `rd "${OUTSIDE}"`,
+    `$folder = '${OUTSIDE}'; Remove-Item $folder`,
+    'Remove-Item (Join-Path $HOME x)',
+    "$folder = Join-Path $HOME 'x'; Remove-Item $folder",
+    'Get-ChildItem docs | Remove-Item',
+    'Get-ChildItem docs | ForEach-Object { Remove-Item $_ }',
+    `Set-Location "${OUTSIDE}"; Remove-Item x`,
+    'Remove-Item HKCU:\\Software\\x',
+  ],
+}
+
+const ALLOWED_DELETES = {
+  both: [
+    'rm -rf app/build',
+    'rm app/build/*.txt',
+    `rm "${REPOSITORY.replaceAll('\\', '/')}/app/x"`,
+    'cd app && rm -r build',
+    'cd app && rm ../docs/x',
+    `rm -rf "${TEMPORARY}/trial"`,
+    `cd "${TEMPORARY}/trial" && rm x`,
+    `rm "${HOME}/${LOCK}/pid"`,
+    `rmdir "${HOME}/${LOCK}"`,
+    `rm -r ~/${LOCK}`,
+    `rm -r "$HOME/${LOCK}"`,
+    'rm app/x 2>&1',
+    'git rm docs/x.md',
+    `grep -rn "rm -rf ~/x" docs`,
+    'echo rm ~/x',
+    `ls "${SLASH_OUTSIDE}"`,
+    `cp "${SLASH_OUTSIDE}/x" docs/x`,
+    '# rm ~/x',
+    `npm run rm ~/x`,
+  ],
+  Bash: [
+    'rm app/x 2>/dev/null',
+    'rm -f app/x > /dev/null 2>&1 || true',
+    'rm -rf /tmp/trial',
+    'rm "$TEMP/trial.txt"',
+    'F="$TEMP/trial"; mkdir -p "$F"; rm -rf "$F"',
+    'find app -name "*.tmp" -delete',
+    'find . -name "*.tmp" -exec rm {} +',
+    'find ~ -name "*.log"',
+    "cat > docs/x.md <<'EOF'\nrm -rf ~/x\nEOF",
+    './gradlew clean',
+  ],
+  PowerShell: [
+    'Remove-Item -Recurse -Force app\\build',
+    'Remove-Item -Path app\\build -Include *.txt -ErrorAction SilentlyContinue',
+    'if (Test-Path app\\x) { Remove-Item app\\x }',
+    'Remove-Item "$env:TEMP\\trial" -Recurse',
+    '$folder = "$env:TEMP\\trial"; Remove-Item $folder',
+    'Remove-Item Env:ANDROID_HOME',
+    'Remove-Item app\\x 2>$null',
+  ],
+}
+
+for (const [decision, commands] of [['deny', DELETES_OUTSIDE], ['allow', ALLOWED_DELETES]]) {
+  const rule = decision === 'deny' ? 'Delete limit' : ''
+  for (const tool of ['Bash', 'PowerShell']) {
+    for (const command of [...commands.both, ...commands[tool]]) check(decision, 'android-dev', tool, { command }, rule)
+  }
+}
+for (const agent of ['po', undefined, 'Explore']) check('deny', agent, 'Bash', { command: 'rm ~/x' }, 'Delete limit')
 
 const CODE_FILES = [
   'app/src/Main.kt',

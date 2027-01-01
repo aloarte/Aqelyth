@@ -4,11 +4,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
+import { readLockPid, removeLockOf } from './emulator-lock.mjs'
 
 const AVD = 'Galaxy_S25'
 const APP = 'com.devalr.aqelyth'
 const LAUNCHER = 'com.google.android.apps.nexuslauncher'
 const BOOT_LIMIT_MS = 240_000
+const DRAW_LIMIT_MS = 30_000
 const SETTLE_MS = 2_000
 const APP_LIST_ATTEMPTS = 3
 
@@ -17,7 +19,8 @@ const APK = path.join(REPOSITORY, 'app', 'build', 'outputs', 'apk', 'debug', 'ap
 const SDK = path.join(process.env.LOCALAPPDATA ?? '', 'Android', 'Sdk')
 const ADB = path.join(SDK, 'platform-tools', 'adb.exe')
 const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe')
-const WORK_FOLDER = path.join(os.tmpdir(), 'aqelyth-emulator')
+const LOCK = path.join(os.homedir(), '.android', 'avd', 'Galaxy_S25.avd', 'hardware-qemu.ini.lock')
+const WORK_FOLDER =path.join(os.tmpdir(), 'aqelyth-emulator')
 const SCREENSHOTS = path.join(WORK_FOLDER, 'screenshots')
 const STATE_FILE = path.join(WORK_FOLDER, 'state.json')
 
@@ -73,6 +76,8 @@ async function start() {
   emulator.unref()
   writeState({ startedPid: emulator.pid })
   await waitForBoot(emulator)
+  const emulatorPid = readLockPid(LOCK)
+  if (isEmulator(emulatorPid)) writeState({ startedPid: emulator.pid, emulatorPid })
   return 'The script opened the emulator.'
 }
 
@@ -99,10 +104,21 @@ function install() {
   return 'The app is installed.'
 }
 
-function open() {
+async function open() {
   const { output } = shell('am', 'start', '-W', '-n', `${APP}/.MainActivity`)
   if (!output.includes('Status: ok')) throw new Error('The app could not be opened. Check that it is installed.')
+  const limit = Date.now() + DRAW_LIMIT_MS
+  while (!isAppDrawn()) {
+    if (Date.now() > limit) throw new Error('The app did not draw its screen in time.')
+    await sleep(500)
+  }
   return 'The app is open.'
+}
+
+function isAppDrawn() {
+  const activities = change('dumpsys', 'activity', 'activities')
+  const isAppInFront = activities.match(/topResumedActivity=(.*)/)?.[1].includes(`${APP}/`) ?? false
+  return isAppInFront && /mVisibleRequested=true.* reportedDrawn=true/.test(activities)
 }
 
 function close() {
@@ -179,18 +195,32 @@ function reset() {
 
 async function stop() {
   const serial = findEmulator()
-  if (!serial) return 'The emulator is already closed.'
+  if (!serial) {
+    if (isEmulator(readLockPid(LOCK))) throw new Error('The emulator is running, but adb does not see it.')
+    requireNoLock()
+    return 'The emulator is already closed.'
+  }
+
   reset()
-  const { startedPid } = readState()
+  const { startedPid, emulatorPid } = readState()
   if (!isRunning(startedPid)) return 'The emulator stays open, because this script did not start it.'
   adb(['-s', serial, 'emu', 'kill'])
   const limit = Date.now() + 60_000
-  while (isRunning(startedPid)) {
+  while (isRunning(startedPid) || isEmulator(emulatorPid)) {
     if (Date.now() > limit) throw new Error('The emulator did not close.')
     await sleep(1_000)
   }
   writeState({})
+  // The emulator sometimes ends without removing its lock. If Windows gives the same number to another process,
+  // Android Studio believes that the emulator is still running and refuses to open it.
+  removeLockOf(emulatorPid, LOCK)
+  requireNoLock()
   return 'The emulator is closed.'
+}
+
+function requireNoLock() {
+  if (!fs.existsSync(LOCK)) return
+  throw new Error('The emulator is closed, but hardware-qemu.ini.lock is still in its folder. It was not deleted.')
 }
 
 function saveOriginalSettings() {
@@ -252,6 +282,13 @@ function isRunning(pid) {
   } catch {
     return false
   }
+}
+
+function isEmulator(pid) {
+  if (!pid) return false
+  const { status, stdout } = spawnSync('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8' })
+  if (status !== 0) throw new Error('The running processes could not be checked.')
+  return stdout.includes('"qemu-system-')
 }
 
 function readState() {

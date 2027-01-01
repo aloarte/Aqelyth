@@ -41,7 +41,7 @@ There is only one theme: dark.
 
 Every component and screen works in portrait and landscape, from the Design System onwards. Each `design.md` shows both orientations, and each `spec.md` that defines a screen has acceptance criteria for landscape.
 
-Components and screens are validated in an emulator with the size of a Galaxy S25, which the stakeholder has already created. The emulator script changes to it in `APP-02`.
+Components and screens are validated in an emulator with the size of a Galaxy S25, which the stakeholder has already created. The emulator script already uses it.
 
 Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 

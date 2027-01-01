@@ -34,5 +34,7 @@ Everything is done with one script, from the root of the repository:
 - Run `start` and `install` with a timeout of 600000 ms. They can take several minutes.
 - Run one subcommand per command, written exactly as above. `product` can run nothing else: the script cannot be chained, redirected or called with another path.
 - If a subcommand fails, it prints the step that failed. Do not look for another way to do it: tell `po` what failed, and report every criterion that depends on it as not checked.
+- If `install` fails, do not run `open`: an older copy of the app may still be installed.
+- If a screenshot is completely black, without the status bar, take it again once. If it is still black, report it as a failure.
 - A screenshot with the same name replaces the previous one.
 - Maestro flows are not defined yet. Do not run them.

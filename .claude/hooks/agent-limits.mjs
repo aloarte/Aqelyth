@@ -1,8 +1,11 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPOSITORY = realPath(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'))
+const TEMPORARY_FOLDER = realPath(os.tmpdir())
+const EMULATOR_LOCK = realPath(path.join(os.homedir(), '.android', 'avd', 'Galaxy_S25.avd', 'hardware-qemu.ini.lock'))
 
 const MAIN_AGENT = 'po'
 
@@ -56,6 +59,14 @@ const FORBIDDEN_GH_PR = ['create', 'new', 'merge']
 const GIT_OPTIONS_WITH_VALUE = ['-c', '--git-dir', '--work-tree', '--namespace', '--config-env', '--attr-source']
 const GH_OPTIONS_WITH_VALUE = ['-r', '--repo']
 const SHELLS = ['bash', 'sh', 'zsh', 'dash', 'eval', 'cmd', 'powershell', 'pwsh', 'iex', 'invoke-expression']
+const WINDOWS_SHELLS = ['cmd', 'powershell', 'pwsh', 'iex', 'invoke-expression']
+
+const DELETE_PROGRAMS = ['rm', 'rmdir', 'unlink', 'del', 'rd', 'erase', 'remove-item', 'ri']
+const FOLDER_PROGRAMS = ['cd', 'chdir', 'pushd', 'popd', 'set-location', 'push-location', 'pop-location', 'sl']
+const SHELL_KEYWORDS = ['if', 'then', 'elif', 'else', 'while', 'until', 'do', '!']
+const WRAPPERS = ['sudo', 'env', 'command', 'builtin', 'exec', 'nohup', 'time', 'timeout', 'xargs']
+const POWERSHELL_OPTIONS_WITH_VALUE = ['-filter', '-include', '-exclude', '-erroraction', '-ea']
+const UNKNOWN = '\0'
 
 function main() {
   let result
@@ -81,7 +92,7 @@ function decide(input) {
   switch (requiredText(input, 'tool_name')) {
     case 'Bash':
     case 'PowerShell':
-      return checkCommand(agent, input.tool_name, requiredText(toolInput, 'command'))
+      return checkCommand(agent, input.tool_name, requiredText(toolInput, 'command'), cwd)
     case 'Write':
     case 'Edit':
       return checkWrite(agent, locate(cwd, requiredText(toolInput, 'file_path')))
@@ -116,7 +127,7 @@ function ask(rule, problem) {
   return { permissionDecision: 'ask', permissionDecisionReason: `${rule}: ${problem}` }
 }
 
-function checkCommand(agent, tool, command) {
+function checkCommand(agent, tool, command, cwd) {
   if (publishesChanges(command, tool)) {
     return deny(
       'Git limit',
@@ -129,6 +140,13 @@ function checkCommand(agent, tool, command) {
       'Shell limit for product',
       'it may run only the emulator script, one subcommand at a time and written exactly as in the run-emulator skill.',
       'If the skill does not cover what you need, report it to po and mark what depends on it as not checked.',
+    )
+  }
+  if (deletesOutside(withoutTextBlocks(command), { tool, cwd, variables: new Map() })) {
+    return deny(
+      'Delete limit',
+      'this command deletes something outside the repository, or its target cannot be read from the command.',
+      'Only the repository, the system temporary folder and the lock of the Galaxy_S25 emulator are allowed. If the target is there, write its full path. If not, ask the stakeholder to delete it.',
     )
   }
   return null
@@ -219,13 +237,17 @@ function withoutTextBlocks(command) {
 }
 
 function scriptPublishes(script, tool) {
+  const nested = splitNested(script, tool, '_')
+  if (nested) return scriptPublishes(nested.inner, tool) || scriptPublishes(nested.outer, tool)
+  return splitCommands(script, tool).some((words) => commandPublishes(words, tool))
+}
+
+function splitNested(script, tool, placeholder) {
   const nested = tool === 'PowerShell' ? /\$?\(([^()]*)\)/ : /\$\(([^()]*)\)|(?<!\\)`([^`]*)`/
   const match = nested.exec(script)
-  if (match) {
-    const outer = script.slice(0, match.index) + '_' + script.slice(match.index + match[0].length)
-    return scriptPublishes(match[1] ?? match[2], tool) || scriptPublishes(outer, tool)
-  }
-  return splitCommands(script, tool).some((words) => commandPublishes(words, tool))
+  if (!match) return null
+  const outer = script.slice(0, match.index) + placeholder + script.slice(match.index + match[0].length)
+  return { inner: match[1] ?? match[2], outer }
 }
 
 function commandPublishes(words, tool) {
@@ -239,6 +261,139 @@ function commandPublishes(words, tool) {
   })
   const shell = programs.findIndex((program) => SHELLS.includes(program))
   return publishes || (shell !== -1 && scriptPublishes(words.slice(shell + 1).join(' '), tool))
+}
+
+// This is a safety net, not a sandbox: it reads the command, so it cannot know what a script or a program deletes.
+// The context follows the folder and the variables from one command to the next, to know what each path means.
+function deletesOutside(script, context) {
+  const nested = splitNested(script, context.tool, UNKNOWN)
+  if (nested) {
+    const innerContext = { ...context, variables: new Map(context.variables) }
+    return deletesOutside(nested.inner, innerContext) || deletesOutside(nested.outer, context)
+  }
+  const simplified = withoutRedirections(script).replace(/\$\{([\w:]+)\}/g, (_, name) => `$${name}`)
+  return splitCommands(simplified, context.tool).some((words) => commandDeletesOutside(words, context))
+}
+
+function withoutRedirections(script) {
+  return script.replace(/(?<=\s)\d?>{1,2}(&\d|[ \t]*("[^"\n]*"|'[^'\n]*'|[^\s;&|()<>"']+))/g, ' ')
+}
+
+function commandDeletesOutside(allWords, context) {
+  const words = withoutPrefix(allWords)
+  if (words.length === 0 || readVariables(words, context)) return false
+
+  const program = programName(words[0])
+  const args = words.slice(1)
+  if (FOLDER_PROGRAMS.includes(program)) {
+    const [folder] = pathArguments(args)
+    context.cwd = folder ? resolveTarget(folder, context) : null
+    return false
+  }
+  if (SHELLS.includes(program)) {
+    const tool = WINDOWS_SHELLS.includes(program) ? 'PowerShell' : 'Bash'
+    return deletesOutside(shellScript(args), { ...context, tool, variables: new Map(context.variables) })
+  }
+  if (program === 'find') return findDeletesOutside(args, context)
+  if (!DELETE_PROGRAMS.includes(program)) return false
+
+  const targets = pathArguments(args)
+  return targets.length === 0 || targets.some((target) => !isDeletable(target, context))
+}
+
+function withoutPrefix(words) {
+  const start = words.findIndex((word) => !SHELL_KEYWORDS.includes(word))
+  const command = start === -1 ? [] : words.slice(start)
+  const program = command.findIndex((word) => !/^\w+=/.test(word))
+  if (program === -1 || !WRAPPERS.includes(programName(command[program]))) return command.slice(Math.max(program, 0))
+
+  const known = [...DELETE_PROGRAMS, ...SHELLS, 'find']
+  const wrapped = command.findIndex((word) => known.includes(programName(word)))
+  return wrapped === -1 ? [] : command.slice(wrapped)
+}
+
+function readVariables(words, context) {
+  const { tool, variables } = context
+  if (tool === 'PowerShell') {
+    const [, name, isAppended, value] = /^\$((?:env:)?\w+)\n?(\+?)=\n?(.*)$/is.exec(words.join('\n')) ?? []
+    if (!name) return false
+    variables.set(name.toLowerCase(), isAppended || value.includes('\n') ? UNKNOWN : expand(value, context))
+    return true
+  }
+  if (['for', 'read'].includes(words[0])) {
+    words.slice(1).forEach((name) => variables.set(name, UNKNOWN))
+    return true
+  }
+  const assignments = (['export', 'local', 'declare', 'readonly'].includes(words[0]) ? words.slice(1) : words)
+    .map((word) => /^(\w+)(\+?)=(.*)$/s.exec(word))
+  if (assignments.some((assignment) => !assignment)) return false
+  for (const [, name, isAppended, value] of assignments) variables.set(name, isAppended ? UNKNOWN : expand(value, context))
+  return true
+}
+
+function shellScript(args) {
+  const option = args.findIndex((arg) => /^(-[a-z]*c|-command|\/{1,2}[ck])$/i.test(arg))
+  return args.slice(option + 1).join(' ')
+}
+
+function findDeletesOutside(args, context) {
+  const firstOption = args.findIndex((arg) => /^[-(!]/.test(arg) && !/^-[HLP]$/.test(arg))
+  const folders = args.slice(0, firstOption === -1 ? args.length : firstOption).filter((arg) => !arg.startsWith('-'))
+  const isOutside = (folders.length ? folders : ['.']).some((folder) => !isDeletable(folder, context))
+  if (args.includes('-delete')) return isOutside
+
+  const exec = args.findIndex((arg) => /^-(exec|ok)(dir)?$/.test(arg))
+  if (exec === -1) return false
+  const executed = args.slice(exec + 1)
+  return DELETE_PROGRAMS.includes(programName(executed[0] ?? '')) ? isOutside : commandDeletesOutside(executed, context)
+}
+
+function pathArguments(args) {
+  return args
+    .filter((_, index) => !POWERSHELL_OPTIONS_WITH_VALUE.includes(args[index - 1]?.toLowerCase()))
+    .map((arg) => arg.replace(/^-(literal)?path:/i, ''))
+    .filter((arg) => !arg.startsWith('-'))
+    .flatMap((arg) => arg.split(','))
+    .filter((arg) => arg !== '')
+}
+
+function isDeletable(target, context) {
+  if (context.tool === 'PowerShell' && /^(env|variable|function|alias):/i.test(target)) return true
+  const absolute = resolveTarget(target, context)
+  if (!absolute) return false
+  const isTemporary = isInside(TEMPORARY_FOLDER, absolute) && absolute !== TEMPORARY_FOLDER
+  return isTemporary || isInside(REPOSITORY, absolute) || isInside(EMULATOR_LOCK, absolute)
+}
+
+function isInside(folder, target) {
+  const relative = path.relative(folder, target)
+  return !path.isAbsolute(relative) && !/^\.\.([\\/]|$)/.test(relative)
+}
+
+function expand(text, context) {
+  return text
+    .replace(/^~(?=[\\/]|$)/, () => os.homedir())
+    .replace(/\$((?:env:)?\w+)|%(\w+)%/gi, (_, name, windowsName) => variableValue(name ?? `env:${windowsName}`, context))
+}
+
+function resolveTarget(target, context) {
+  let text = expand(target, context)
+  if (context.tool === 'Bash' && process.platform === 'win32') text = text.replace(/^\/tmp(?=\/|$)/, () => os.tmpdir())
+
+  const isOtherProvider = /^[^\\/]{2,}:|::/.test(text)
+  const climbsAfterWildcard = /[*?[].*\.\./.test(text)
+  if (/[\0$`]/.test(text) || text.startsWith('~') || isOtherProvider || climbsAfterWildcard) return null
+  if (!context.cwd && !path.isAbsolute(nativePath(text))) return null
+  return realPath(path.resolve(nativePath(context.cwd ?? REPOSITORY), nativePath(text)))
+}
+
+function variableValue(name, { tool, cwd, variables }) {
+  const key = tool === 'PowerShell' ? name.toLowerCase() : name
+  if (variables.has(key)) return variables.get(key)
+  if (/^home$/i.test(name)) return os.homedir()
+  if (/^pwd$/i.test(name)) return cwd ?? UNKNOWN
+  if (/^env:/i.test(name)) return process.env[name.slice(4)] ?? UNKNOWN
+  return tool === 'PowerShell' || name === '_' ? UNKNOWN : (process.env[name] ?? UNKNOWN)
 }
 
 function programName(word) {
