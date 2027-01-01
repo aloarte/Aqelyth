@@ -1,10 +1,10 @@
 # APP-01. App scaffold: technical plan
 
-- **Status:** approved, except D2, which is open and blocks only phase 2
+- **Status:** approved. Phase 1 is done, and phase 2 moved to [`APP-02`](../app-02-quality-ci/plan.md)
 - **Spec:** [spec.md](spec.md)
 - **Branch:** `feat/app-01-scaffold`
 
-The versions were checked in the official repositories and documentation on 2026-12-31. Text marked **(open: D2)** depends on the only decision still open. See [Decisions](#decisions).
+The versions were checked in the official repositories and documentation on 2026-12-31. See [Decisions](#decisions).
 
 ## Approach
 
@@ -37,8 +37,8 @@ Affected modules: `app` (new) and the included build `build-logic` (new).
 | `.../greeting/GreetingScreen.kt` | The greeting and its preview | 1 |
 | `.../theme/AqelythTheme.kt` | The single dark theme | 1 |
 | `app/src/test/kotlin/com/devalr/aqelyth/MainActivityTest.kt` | Tests of the acceptance criteria | 1 |
-| `build-logic/src/main/kotlin/aqelyth.quality.gradle.kts` | Convention plugin: detekt and Kover **(open: D2)** | 2 |
-| `config/detekt/detekt.yml` | Changes over the default detekt rules **(open: D2)** | 2 |
+| `build-logic/src/main/kotlin/aqelyth.quality.gradle.kts` | Convention plugin: detekt and Kover | 2 |
+| `config/detekt/detekt.yml` | Changes over the default detekt rules | 2 |
 
 `app_name` has the same text in both languages, but both files declare it, as `ui-standards` requires.
 
@@ -56,7 +56,7 @@ Affected modules: `app` (new) and the included build `build-logic` (new).
 | Robolectric | 4.18.1 | [releases](https://github.com/robolectric/robolectric/releases) |
 | JUnit | 4.13.2 | [Maven Central](https://repo1.maven.org/maven2/junit/junit/maven-metadata.xml) |
 | Kover | 0.9.11 | [releases](https://github.com/Kotlin/kotlinx-kover/releases) |
-| detekt and `detekt-rules-ktlint-wrapper` | 2.0.0-alpha.8, **not stable (open: D2)** | [compatibility](https://detekt.dev/docs/introduction/compatibility/) |
+| detekt and `detekt-rules-ktlint-wrapper` | 2.0.0-alpha.8, not stable (D2) | [compatibility](https://detekt.dev/docs/introduction/compatibility/) |
 
 SDK levels:
 
@@ -95,7 +95,7 @@ They are precompiled script plugins: normal `.gradle.kts` files, with no plugin 
 
 ### Libraries and tools approved for this story
 
-The project skills do not name these. The stakeholder approved them, except the last one, which depends on D2:
+The project skills do not name these. The stakeholder approved them:
 
 | Library or tool | Use |
 |---|---|
@@ -103,7 +103,7 @@ The project skills do not name these. The stakeholder approved them, except the 
 | Compose `material3`, `ui-tooling`, `ui-tooling-preview` | Default dark colors, `Scaffold` and previews. Part of Compose, listed for clarity |
 | JUnit 4 | Test runner. Robolectric and the Compose test rule are based on it |
 | Compose `ui-test-junit4`, and the AndroidX Test libraries it brings | UI tests |
-| `detekt-rules-ktlint-wrapper` | The ktlint rules plugin. The skill asks for it without giving its name **(open: D2)** |
+| `detekt-rules-ktlint-wrapper` | The ktlint rules plugin. The skill asks for it without giving its name |
 
 ## Coverage of the acceptance criteria
 
@@ -131,7 +131,7 @@ Robolectric does not install the app or draw the launcher, so for APP-01.1 the m
 
 ### Phase 2. Quality checks
 
-It does not start until D2 is decided and the stakeholder approves the phase.
+**Moved to [`APP-02`](../app-02-quality-ci/plan.md)** by decision of the stakeholder, after phase 1 was merged. This is the original proposal.
 
 - **Delivers:** the quality plugin, the detekt configuration and any correction that they ask for in the code of phase 1.
 - **Criteria:** none new. It completes the definition of done with detekt and the 90% coverage.
@@ -165,7 +165,7 @@ Before handing over a phase, run:
 | Decision | Status | Result |
 |---|---|---|
 | D1. Set of versions | Decided | Gradle 9.8.1, AGP 9.4.1 and Kotlin 2.5.0. Stable versions come before the newest ones, so nothing goes beyond this plan |
-| D2. detekt without a stable version | **Open** | See below |
+| D2. detekt without a stable version | Decided | Option A, 2.0.0-alpha.8 ([decision 002](../../../decisions/002-detekt-alpha-version.md)) |
 | D3. Backup | Decided | Only `android:allowBackup="false"`. The direct transfer to a new phone is not blocked |
 | D4. `compose-screen` and the greeting | Decided | A single `GreetingScreen.kt`, with no ViewModel or state. An exception for this placeholder only: Home will follow the contract |
 | D5. Changes to the default detekt rules | Decided, for phase 2 | `FunctionNaming` allows a capital first letter in `@Composable` functions, and `UnusedPrivateFunction` ignores private `@Preview` functions. [detekt recommends both](https://detekt.dev/docs/introduction/compose) |
@@ -179,7 +179,7 @@ The only stable version, 1.23.8, was tested up to Kotlin 2.0.21, Gradle 8.12.1 a
 - **B.** 1.23.8, out of its tested range, with a high chance of not working.
 - **C.** Leave detekt out until 2.0 is stable. The rule of zero issues would not be met.
 
-**Recommendation: A**, with the version fixed. It is a build tool and is not included in the app. Until this is decided, nothing about detekt or Kover is added, not even to the catalog.
+**Decided: A**, with the version fixed ([decision 002](../../../decisions/002-detekt-alpha-version.md)). It is a build tool and is not included in the app.
 
 ## Conflicts with the skills
 

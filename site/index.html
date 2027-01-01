@@ -24,9 +24,9 @@
 
   <section id="overview">
     <ul class="grid figures">
-      <li class="card"><strong>4</strong> Stories done</li>
+      <li class="card"><strong>5</strong> Stories done</li>
       <li class="card"><strong>1</strong> In progress</li>
-      <li class="card"><strong>4</strong> Pending</li>
+      <li class="card"><strong>3</strong> Pending</li>
       <li class="card"><strong>11</strong> Blocks in the backlog</li>
     </ul>
 
@@ -39,8 +39,8 @@
             <div class="bar"><span class="bar-done" style="width: 100%"></span></div>
           </li>
           <li>
-            <div class="line"><span>App scaffold</span> <span class="muted">0 of 2 done</span></div>
-            <div class="bar"><span class="bar-progress" style="width: 50%"></span></div>
+            <div class="line"><span>App scaffold</span> <span class="muted">1 of 2 done</span></div>
+            <div class="bar"><span class="bar-done" style="width: 50%"></span><span class="bar-progress" style="width: 50%"></span></div>
           </li>
           <li>
             <div class="line"><span>Design System</span> <span class="muted">0 of 3 done</span></div>
@@ -53,6 +53,7 @@
       <div class="card">
         <h2>Latest closed</h2>
         <ul>
+          <li><span class="code">APP-01</span> Scaffold<br><time class="muted" datetime="2027-01-01">1 Jan 2027</time></li>
           <li><span class="code">WEB-01</span> Project website<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
           <li><span class="code">AI-03</span> Vision and roadmap<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
           <li><span class="code">AI-02</span> Agent limits<br><time class="muted" datetime="2026-12-31">31 Dec 2026</time></li>
@@ -63,8 +64,7 @@
       <div class="card">
         <h2>Now and next</h2>
         <ul>
-          <li class="line"><span><span class="code">APP-01</span> Scaffold</span> <span class="status progress">In progress</span></li>
-          <li class="line"><span><span class="code">APP-02</span> Basic CI and extras</span> <span class="status">Pending</span></li>
+          <li class="line"><span><span class="code">APP-02</span> Quality checks and CI</span> <span class="status progress">In progress</span></li>
           <li class="line"><span><span class="code">DS-01</span> Brand document</span> <span class="status">Pending</span></li>
         </ul>
       </div>
@@ -144,23 +144,23 @@
         <summary class="row">
           <span class="epic">App scaffold</span>
           <span><span class="status progress">In progress</span></span>
-          <span class="bar"><span class="bar-progress" style="width: 50%"></span></span>
-          <span>0 / 2</span>
+          <span class="bar"><span class="bar-done" style="width: 50%"></span><span class="bar-progress" style="width: 50%"></span></span>
+          <span>1 / 2</span>
           <span class="muted">Not yet</span>
           <span class="branches">
-            <span class="ring" style="--green-end: 0%; --red-end: 0%">develop 0/2</span>
-            <span class="ring" style="--green-end: 0%; --red-end: 0%">main 0/2</span>
+            <span class="ring" style="--green-end: 50%; --red-end: 50%">develop 1/2</span>
+            <span class="ring" style="--green-end: 0%; --red-end: 50%">main 0/2</span>
           </span>
         </summary>
         <div class="row story">
           <div><span class="code">APP-01</span> Scaffold <span class="description">The minimum Android project that builds and runs, with a greeting screen.</span></div>
-          <span><span class="status progress">In progress</span></span>
-          <span class="closed muted">Not yet</span>
-          <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
+          <span><span class="status done">Done</span></span>
+          <time class="closed" datetime="2027-01-01">1 Jan 2027</time>
+          <span class="branches"><span class="dot yes">In develop</span> <span class="dot no">Not in main</span></span>
         </div>
         <div class="row story">
-          <div><span class="code">APP-02</span> Basic CI and extras <span class="description">Automatic checks on GitHub for every change, and some extras to be defined.</span></div>
-          <span><span class="status">Pending</span></span>
+          <div><span class="code">APP-02</span> Quality checks and CI <span class="description">Code quality and test coverage checks, run automatically on GitHub for every change, and a way for the agents to open the app and check it.</span></div>
+          <span><span class="status progress">In progress</span></span>
           <span class="closed muted">Not yet</span>
           <span class="branches"><span class="dot">Not in develop</span> <span class="dot">Not in main</span></span>
         </div>
@@ -234,7 +234,7 @@
   </section>
 </main>
 
-<footer>Last updated on <time datetime="2026-12-31">31 Dec 2026</time></footer>
+<footer>Last updated on <time datetime="2027-01-01">1 Jan 2027</time></footer>
 
 </body>
 </html>

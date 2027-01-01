@@ -1,0 +1,61 @@
+name: Checks
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+# A new push to a PR cancels its older run. Each push to develop has its own group, so it is never cancelled.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  # The GitHub rulesets require this job by its name. If it changes, no PR can be merged until they are updated.
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: ${{ github.ref != 'refs/heads/develop' }}
+
+      - name: Cache the Android image of Robolectric
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
+      - name: Build
+        run: ./gradlew assembleDebug
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: ./gradlew testDebugUnitTest
+
+      - name: Coverage
+        if: ${{ !cancelled() }}
+        run: ./gradlew koverLogDebug koverVerifyDebug
+
+      - name: Style and quality
+        if: ${{ !cancelled() }}
+        run: ./gradlew detektDebug detektDebugUnitTest --continue

@@ -58,6 +58,14 @@ Follow SOLID and Clean Architecture through these rules.
 
 ## Commands
 
-Pending: the Android project does not exist yet. The build, test, coverage and lint commands will be added with the scaffold. Do not guess them.
+Run them from the root of the repository. In a terminal, `ANDROID_HOME` must point to the Android SDK.
 
-Before handing over a phase, the project must build.
+- Build: `./gradlew assembleDebug`
+- Tests: `./gradlew testDebugUnitTest`
+- Coverage figure: `./gradlew koverLogDebug`
+- Coverage check, which fails below 90%: `./gradlew koverVerifyDebug`
+- Coverage report: `./gradlew koverHtmlReportDebug`
+- Style and quality: `./gradlew detektDebug detektDebugUnitTest`
+
+Before handing over a phase, run:
+`./gradlew assembleDebug testDebugUnitTest koverLogDebug koverVerifyDebug detektDebug detektDebugUnitTest`

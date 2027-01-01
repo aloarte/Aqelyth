@@ -22,10 +22,12 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | In progress | - | No |
-| `APP-02` | Basic CI on GitHub, and some extras to be defined | Pending | - | No |
+| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | Done | 2027-01-01 | No |
+| `APP-02` | Quality checks (detekt and coverage), basic CI on GitHub that runs them, and the emulator script that `product` uses to validate the app | In progress | - | No |
 
-`APP-01` progress: phase 1 (app structure) reviewed by the stakeholder. Next is phase 2 (detekt and coverage), with the version of detekt already [decided](decisions/002-detekt-alpha-version.md).
+`APP-01` was closed with its first phase. Its second one, detekt and coverage, moved to `APP-02` by decision of the stakeholder.
+
+`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is approved, with five phases in one PR and one commit per phase. Phase 1 (website) is approved and committed. Phase 2 (detekt and coverage) is approved. Phase 3 (emulator) is approved and committed, with a limit on what the agents can delete. `product` has [validated](features/app-scaffold/app-02-quality-ci/report.md) it together with the criteria of `APP-01`. Phase 4 (CI) is approved. Phase 5, the rules on GitHub and the validation there, is in progress. The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
 
 ### 3. Design System
 
@@ -38,6 +40,8 @@ What will be built and in which order. The reasons behind it are in the [vision]
 There is only one theme: dark.
 
 Every component and screen works in portrait and landscape, from the Design System onwards. Each `design.md` shows both orientations, and each `spec.md` that defines a screen has acceptance criteria for landscape.
+
+Components and screens are validated in an emulator with the size of a Galaxy S25, which the stakeholder has already created. The emulator script already uses it.
 
 Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 
