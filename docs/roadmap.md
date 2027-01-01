@@ -13,18 +13,21 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `AI-01` | Agents, skills and shared rules | Done | 2026-12-31 | No |
-| `AI-02` | Agent limits and protection of secret files | Done | 2026-12-31 | No |
-| `AI-03` | Vision and roadmap | Done | 2026-12-31 | No |
-| `WEB-01` | First simple version of the project website | In progress | - | No |
-
-The four stories go to `main` together once `WEB-01` is merged into `develop`.
+| `AI-01` | Agents, skills and shared rules | Done | 2026-12-31 | Yes |
+| `AI-02` | Agent limits and protection of secret files | Done | 2026-12-31 | Yes |
+| `AI-03` | Vision and roadmap | Done | 2026-12-31 | Yes |
+| `WEB-01` | First simple version of the project website | Done | 2026-12-31 | Yes |
 
 ### 2. App scaffold
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `APP-01` | Scaffold: the minimum Android project that builds and runs, with its basic module structure | Pending | - | No |
+| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | Done | 2027-01-01 | No |
+| `APP-02` | Quality checks (detekt and coverage), basic CI on GitHub that runs them, the emulator script that `product` uses to validate the app, and the website published on GitHub Pages | Done | 2027-01-01 | No |
+
+`APP-01` was closed with its first phase. Its second one, detekt and coverage, moved to `APP-02` by decision of the stakeholder.
+
+`APP-02` also validated the criteria of `APP-01` in the emulator. The results of both are in its [report](features/app-scaffold/app-02-quality-ci/report.md). Since this story, `develop` and `main` only accept changes through a PR whose checks pass.
 
 ### 3. Design System
 
@@ -35,6 +38,10 @@ The four stories go to `main` together once `WEB-01` is merged into `develop`.
 | `DS-03` | Molecules: components that reuse the atoms, such as section titles and error screens | Pending | - | No |
 
 There is only one theme: dark.
+
+Every component and screen works in portrait and landscape, from the Design System onwards. Each `design.md` shows both orientations, and each `spec.md` that defines a screen has acceptance criteria for landscape.
+
+Components and screens are validated in an emulator with the size of a Galaxy S25, which the stakeholder has already created. The emulator script already uses it.
 
 Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 

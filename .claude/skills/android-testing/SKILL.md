@@ -42,6 +42,8 @@ fun `GIVEN a pending tracker WHEN it is toggled THEN it is done`() {
 - Minimum coverage is 90%, measured with Kover and including Compose UI tests.
 - Exclude only generated code, `@Preview` functions and Hilt configuration.
 - Exclude the preview function itself, never its whole file or the composable it shows.
+- The commands are in the *Commands* section of `android-conventions`.
+- To find what is not covered, open the coverage report, `build/reports/kover/htmlDebug/index.html` inside the module. It marks the lines that no test runs.
 
 ## Preview images
 
