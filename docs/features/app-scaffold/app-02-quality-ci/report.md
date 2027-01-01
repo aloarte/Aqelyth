@@ -1,6 +1,9 @@
 # APP-02. Validation report
 
-Current result: second round, in an emulator with the screen size of the target phone (1080 x 2340), by `product`, using only the emulator script. Every result comes from screenshots that were opened and checked. The screenshots are not in the repository.
+Two kinds of results, kept apart:
+
+- **Checked by `product`:** the APP-01 criteria and APP-02.8, 02.10 to 02.13 and 02.17, in an emulator, using only the emulator script. The current screen results come from the second round (1080 x 2340, the size of the target phone) and later, based on screenshots that were opened and checked, and on the script messages. The screenshots are not in the repository.
+- **Checked by others:** the rest of APP-02. `product` did not see these; each row says who did.
 
 First round: APP-02.11 could not be completed because `app-list` reported success without opening the list. The script was corrected, and it did not happen again.
 
@@ -20,7 +23,7 @@ No Maestro flows were written: they are not defined yet.
 | APP-01.6 Rotate the device | Passed | Rotated to landscape and back with the app open | Whole greeting, centred, in both orientations |
 | APP-01.7 Largest font size | Passed | Largest font, close and open; portrait and landscape | Larger greeting, whole, with no clipping |
 
-## APP-02
+## APP-02, checked by `product`
 
 | Criterion | Result | How it was checked | What was seen |
 |---|---|---|---|
@@ -46,10 +49,35 @@ After the failed `install`, the older copy of the app already installed was not 
 
 The messages say which step failed, not why.
 
-## Not checked
+## APP-02, checked by others
 
-| Criterion | Reason |
+### On the computer
+
+Checked by `android-dev`. The stakeholder ran the full command and approved the phase.
+
+| Criterion | Result | What was seen |
+|---|---|---|
+| APP-02.1 Code that meets the rules | Passed | detekt without issues |
+| APP-02.2 Code that breaks a rule | Passed | A temporary badly formatted function failed, with the rule, file and line |
+| APP-02.3 Enough coverage | Passed | 92.3% coverage, with a minimum of 90% |
+| APP-02.4 Not enough coverage | Passed | With a temporary function without tests, 82.8% and the check failed |
+
+### On GitHub
+
+Checked by the stakeholder.
+
+| Criterion | Result | What was seen |
+|---|---|---|
+| APP-02.5 Correct PR | Passed | The checks of the story PR started by themselves and passed |
+| APP-02.6 PR with a problem | Passed | In a temporary PR, bad style and low coverage turned only Coverage and "Style and quality" red; a failing test turned only Tests and Coverage red. Code that does not build was not tried: the stakeholder accepts it as validated, since Build fails when the code does not compile |
+| APP-02.7 Correct a PR | Passed | After a second push that removed the first failure, the checks ran again and "Style and quality" went from red to green. The temporary PR was never completely green |
+| APP-02.9 Failed checks block the merge | Passed | With failed checks, the merge button stayed blocked on `develop`. The rule also covers `main`, where it has not been seen yet |
+| APP-02.14 Checks after a merge | Passed | The checks ran again on `develop` after the merge, and passed |
+| APP-02.15 Visit the website | Passed | The website is published and the stakeholder opened it |
+
+## Pending and not checked
+
+| Item | State |
 |---|---|
-| APP-02.1 to APP-02.4 | Checked by `android-dev` and the stakeholder |
-| APP-02.5, 02.6, 02.7, 02.9, 02.14, 02.15, 02.16 | Checked on GitHub |
-TalkBack, the back gesture and the contrast ratio were not checked either.
+| APP-02.16 Update the website | Pending: it will be seen when the closing PR is merged |
+| TalkBack, the back gesture and the contrast ratio | Not checked |
