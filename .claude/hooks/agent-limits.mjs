@@ -37,12 +37,12 @@ const WRITE_AREAS = {
   'android-dev': {
     paths: [
       /^docs\/features\/(.+\/)?plan\.md$/,
-      /^(app|core|feature|catalog|build-logic|gradle)\/./,
+      /^(app|core|feature|catalog|build-logic|gradle|\.github)\/./,
       ROOT_GRADLE_FILE,
       /^(config\/detekt\/.+|detekt[^/]*\.ya?ml)$/,
     ],
     summary:
-      'plan.md files under docs/features/, app/, core/, feature/, catalog/, build-logic/, gradle/, the Gradle files in the root and the detekt configuration (config/detekt/ or detekt*.yml in the root)',
+      'plan.md files under docs/features/, app/, core/, feature/, catalog/, build-logic/, gradle/, .github/, the Gradle files in the root and the detekt configuration (config/detekt/ or detekt*.yml in the root)',
     advice: 'Report the change you need to po.',
     canAskForHarness: true,
   },

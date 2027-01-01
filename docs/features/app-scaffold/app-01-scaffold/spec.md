@@ -20,6 +20,7 @@ Out of scope:
 - Hilt, Room and navigation.
 - The look of Aqelyth: colors, fonts, its own icon and components. They come with the Design System.
 - CI, which is `APP-02`.
+- detekt and the coverage check. They were the second phase of the plan, and the stakeholder moved them to `APP-02` after this story was merged.
 
 ## Decisions of the stakeholder
 

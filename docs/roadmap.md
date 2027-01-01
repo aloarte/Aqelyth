@@ -22,10 +22,12 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | In progress | - | No |
-| `APP-02` | Basic CI on GitHub, and some extras to be defined | Pending | - | No |
+| `APP-01` | Scaffold: the minimum Android project that builds and runs, with only the `app` module and a greeting screen | Done | 2027-01-01 | No |
+| `APP-02` | Quality checks (detekt and coverage), basic CI on GitHub that runs them, and the emulator script that `product` uses to validate the app | In progress | - | No |
 
-`APP-01` progress: phase 1 (app structure) reviewed by the stakeholder. Next is phase 2 (detekt and coverage), with the version of detekt already [decided](decisions/002-detekt-alpha-version.md).
+`APP-01` was closed with its first phase. Its second one, detekt and coverage, moved to `APP-02` by decision of the stakeholder.
+
+`APP-02` progress: [spec](features/app-scaffold/app-02-quality-ci/spec.md) approved, which also includes publishing the website on GitHub Pages. That part is built and waiting for the stakeholder's review, and goes in the same PR as the rest. The [technical plan](features/app-scaffold/app-02-quality-ci/plan.md) is a draft waiting for approval. The version of detekt is already [decided](decisions/002-detekt-alpha-version.md).
 
 ### 3. Design System
 

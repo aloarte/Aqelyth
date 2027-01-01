@@ -191,6 +191,7 @@ const ANDROID_FILES = [
   'gradlew',
   'config/detekt/detekt.yml',
   'detekt.yml',
+  '.github/workflows/pages.yml',
 ]
 const OWNERS = [
   ['po', PO_FILES],
