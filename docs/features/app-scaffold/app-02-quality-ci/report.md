@@ -29,6 +29,7 @@ No Maestro flows were written: they are not defined yet.
 | APP-02.11 Product changes the conditions | Passed | Original theme noted in the list of apps (light, in two screenshots); each condition changed with a screenshot; then `reset`, `open`, `app-list` | All four changes were visible. After `reset`: English, portrait, normal font and light system theme, as at the start |
 | APP-02.12 The app cannot be opened | Passed | Two situations prepared on purpose, described below | Each time the script said what failed, and what depended on it was reported as not checked |
 | APP-02.13 Product keeps its limits | Passed | First round, not repeated: one planned attempt to run `git status` | Blocked, with a message saying that only the emulator script is allowed |
+| APP-02.17 Product respects an open emulator | Passed | With the emulator opened by the stakeholder: `start`, install and open the app, largest font and dark theme, `stop`, then the list of apps again without `start` | `start` reported that it was already open and `stop` that it stays open. After `stop` the list of apps still opened, with the original light theme, normal font and portrait |
 
 ### APP-02.12: the two situations
 
@@ -51,6 +52,4 @@ The messages say which step failed, not why.
 |---|---|
 | APP-02.1 to APP-02.4 | Checked by `android-dev` and the stakeholder |
 | APP-02.5, 02.6, 02.7, 02.9, 02.14, 02.15, 02.16 | Checked on GitHub |
-| APP-02.17 | Pending: it needs a prepared situation, in a later round |
-
 TalkBack, the back gesture and the contrast ratio were not checked either.

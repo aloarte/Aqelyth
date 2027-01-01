@@ -103,8 +103,10 @@ It is run as `node .claude/skills/run-emulator/scripts/emulator.mjs <subcommand>
 ## CI
 
 - **When:** PRs to `develop` or `main`, and every push to `develop`, which covers the merges.
-- **One job, `checks`,** with a step for each of build, tests, coverage and detekt. Every step runs even if an earlier one fails, so the PR shows all the problems at once.
+- **One job, `checks`,** with a step for each of build, tests, coverage and detekt. Every step runs even if an earlier one fails, so the PR shows all the problems at once. The job fails if any step does. The coverage step runs the tests again if they failed, so a failed test also fails that step.
 - **No filters by folder.** A required check that a filter skips [stays pending and blocks the merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).
+- **New pushes:** a new push to a PR cancels its older run. Runs on `develop` are never cancelled.
+- **Time limit:** 30 minutes.
 - **Permissions:** only to read the repository. No secrets.
 - **Caches:** Gradle's, and the Android image of Robolectric (about 240 MB), which is in another folder. See [Risks](#risks-and-known-limits).
 
@@ -154,6 +156,8 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 
 ### Phase 3. Emulator
 
+**Approved, committed and validated by `product`.**
+
 - **Delivers:** the files marked with a 3.
 - **Criteria:** APP-02.8, APP-02.10 to APP-02.13 and APP-02.17.
 - **Needs permission:** every file, because all of them are in `.claude/`.
@@ -163,8 +167,11 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 
 ### Phase 4. CI
 
+**Built, waiting for the stakeholder's review.**
+
 - **Delivers:** `checks.yml`.
 - **Criteria:** APP-02.5. It prepares APP-02.6, APP-02.7, APP-02.9 and APP-02.14.
+- **Done:** the workflow is valid against the public schema, and its commands pass on this computer in the same order.
 - **How to review it:** read the workflow. It can only be seen working in phase 5.
 - **Proposed commit:** `feat(app-02-quality-ci): checks on every pull request`
 
@@ -178,7 +185,7 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
    - Bypass list: **empty**, so that it also applies to the stakeholder.
    - Target branches: `develop` in one rule and `main` in the other.
    - Require a pull request before merging, with **0** approvals, since nobody can approve their own PR.
-   - Require status checks to pass: add `checks`.
+   - Require status checks to pass: add `checks`, which is the name of the job. The PR shows it as `Checks / checks`.
    - Require branches to be up to date before merging: **on** for `develop`, as decided in [D1](#decisions), and **off** for `main`. Each release leaves a merge commit in `main` that `develop` does not have, so with it on, the next release would be blocked until `main` is merged back into `develop`.
 3. **Open the temporary PR**, from a branch that starts at this story's branch and targets `develop`. `android-dev` prepares each change, and the stakeholder pushes it:
    - A badly formatted function without tests: detekt and coverage fail.
@@ -200,7 +207,7 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
 ## Risks and known limits
 
 - **Starting the emulator can be slow.** It took 24 seconds from zero and 3 to 6 with its saved state *(tried)*, but an agent's command is cut after 2 minutes by default. The script waits up to 4 minutes, and the skill asks for a longer limit.
-- **The default branch is `main`, and it limits the caches.** A PR can only use caches from [its own branch, its target and the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), and `setup-gradle` only saves on the default one unless told otherwise. The workflow will save on `develop`, so PRs to `develop` are fast after the first merge. PRs to `main` may download everything again: slower, but not a failure.
+- **The default branch is `main`, and it limits the caches.** A PR can only use caches from [its own branch, its target and the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), and `setup-gradle` only saves on the default one unless told otherwise. The workflow saves Gradle's cache only on `develop`, so PRs to `develop` are fast after the first merge. The basic cache starts empty again when a version or a Gradle file changes. PRs to `main` may download everything again: slower, but not a failure.
 - **The rules affect every open PR.** A PR whose code does not include `checks.yml` would wait for a check that never runs. No other PR should be open between steps 2 and 6 of phase 5.
 - **The rules also stop direct pushes** to `develop` and `main`. Everything goes through a PR.
 - **The CI cannot be tried on this computer.** A correction may be needed after the first push.
