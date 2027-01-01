@@ -30,6 +30,8 @@ Out of scope:
 - detekt 2.0.0-alpha.8, with its version fixed ([decision 002](../../../decisions/002-detekt-alpha-version.md)).
 - The two changes to the default detekt rules for Compose, approved as D5 in the [plan of `APP-01`](../app-01-scaffold/plan.md).
 - A PR with failed checks cannot be merged.
+- A PR must be up to date with `develop` before merging. The stakeholder works on one branch at a time, always from an updated `develop`.
+- The CI uses the basic Gradle cache.
 - `android-dev` writes in `.github/`. `CLAUDE.md` and the hook that limits the agents change to allow it.
 - Launching the emulator is part of this story.
 - No example module.
