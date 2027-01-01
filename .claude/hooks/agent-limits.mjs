@@ -48,7 +48,8 @@ const WRITE_AREAS = {
   },
 }
 
-const PRODUCT_ALLOWED_COMMANDS = []
+const PRODUCT_ALLOWED_COMMAND =
+  /^node \.claude\/skills\/run-emulator\/scripts\/emulator\.mjs (start|install|open|close|app-list|screenshot [a-z0-9][a-z0-9-]*|language (en|es)|theme (light|dark)|rotation (portrait|landscape)|font (normal|largest)|reset|stop)$/
 
 const FORBIDDEN_GIT = ['commit', 'push', 'merge']
 const FORBIDDEN_GH_PR = ['create', 'new', 'merge']
@@ -123,11 +124,11 @@ function checkCommand(agent, tool, command) {
       'Leave the changes in the working tree and tell the stakeholder what is ready.',
     )
   }
-  if (agent === 'product' && !PRODUCT_ALLOWED_COMMANDS.some((allowed) => allowed.test(command))) {
+  if (agent === 'product' && !PRODUCT_ALLOWED_COMMAND.test(command)) {
     return deny(
       'Shell limit for product',
-      'every command is blocked because the run-emulator skill is still TBD and says not to improvise commands.',
-      'Report what depends on the running app as not checked, and tell po that the skill is pending.',
+      'it may run only the emulator script, one subcommand at a time and written exactly as in the run-emulator skill.',
+      'If the skill does not cover what you need, report it to po and mark what depends on it as not checked.',
     )
   }
   return null

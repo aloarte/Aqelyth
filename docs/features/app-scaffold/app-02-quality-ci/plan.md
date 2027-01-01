@@ -89,14 +89,14 @@ It is run as `node .claude/skills/run-emulator/scripts/emulator.mjs <subcommand>
 | `rotation portrait`, `rotation landscape` | Orientation |
 | `font normal`, `font largest` | Font size, 100% or 200% |
 | `reset` | Restores the settings that the script found |
-| `stop` | Closes the emulator, only if the script started it |
+| `stop` | Runs `reset`, and closes the emulator only if the script started it |
 
 - `Small_Phone` is the only emulator on this computer with Android 17.
 - It starts without saving its state on exit, so the stakeholder's saved state is not overwritten.
 - It finds the SDK through the user's `LOCALAPPDATA` folder, so no personal path is written in the repository.
 - Screenshots go to a fixed folder outside the repository.
 - If something fails, it says which step failed. For a failed build it does not show the compiler output, because `product` must not read code.
-- The underlying commands work *(tried)*, except `app-list`, `close` and a start from zero. The script itself is not written yet.
+- Every subcommand works, and so does a start from zero *(tried)*.
 
 **Limits of `product`:** the hook accepts that exact path with those exact subcommands, and nothing before or after. Chained commands, redirections, `adb` and Gradle stay blocked. `product` cannot edit the script, because it is in `.claude/`.
 
@@ -143,6 +143,8 @@ Everything goes in one PR, with one commit per phase. Each phase waits for the s
 - **Proposed commit:** `feat(app-02-quality-ci): website published on GitHub Pages`
 
 ### Phase 2. Quality checks
+
+**Approved and committed.**
 
 - **Delivers:** the files marked with a 2.
 - **Criteria:** APP-02.1 to APP-02.4.
@@ -197,7 +199,7 @@ The stakeholder does it on GitHub. It adds no files, unless the CI needs a corre
 
 ## Risks and known limits
 
-- **Starting the emulator from zero was not tried.** With its saved state it took 6 seconds. From zero it takes longer, and an agent's command is cut after 2 minutes by default. The script will have its own limit, and the skill will ask for a longer one.
+- **Starting the emulator can be slow.** It took 24 seconds from zero and 3 to 6 with its saved state *(tried)*, but an agent's command is cut after 2 minutes by default. The script waits up to 4 minutes, and the skill asks for a longer limit.
 - **The default branch is `main`, and it limits the caches.** A PR can only use caches from [its own branch, its target and the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), and `setup-gradle` only saves on the default one unless told otherwise. The workflow will save on `develop`, so PRs to `develop` are fast after the first merge. PRs to `main` may download everything again: slower, but not a failure.
 - **The rules affect every open PR.** A PR whose code does not include `checks.yml` would wait for a check that never runs. No other PR should be open between steps 2 and 6 of phase 5.
 - **The rules also stop direct pushes** to `develop` and `main`. Everything goes through a PR.

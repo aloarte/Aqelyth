@@ -80,11 +80,78 @@ const HARMLESS_COMMANDS = [
   '# git push',
 ]
 
+const EMULATOR = 'node .claude/skills/run-emulator/scripts/emulator.mjs'
+const EMULATOR_COMMANDS = [
+  'start',
+  'install',
+  'open',
+  'close',
+  'app-list',
+  'screenshot greeting-es-2',
+  'language en',
+  'language es',
+  'theme light',
+  'theme dark',
+  'rotation portrait',
+  'rotation landscape',
+  'font normal',
+  'font largest',
+  'reset',
+  'stop',
+].map((subcommand) => `${EMULATOR} ${subcommand}`)
+
+const BLOCKED_FOR_PRODUCT = [
+  'ls docs',
+  'adb devices',
+  './gradlew installDebug',
+  '.\\gradlew.bat installDebug',
+  'node -e "1"',
+  'node other.mjs start',
+  'node ./.claude/skills/run-emulator/scripts/emulator.mjs start',
+  'node .claude/skills/run-emulator/scripts/../scripts/emulator.mjs start',
+  'node .claude\\skills\\run-emulator\\scripts\\emulator.mjs start',
+  `node ${inRepository('.claude/skills/run-emulator/scripts/emulator.mjs')} start`,
+  'node .claude/skills/run-emulator/scripts/emulatorXmjs start',
+  'node --inspect .claude/skills/run-emulator/scripts/emulator.mjs start',
+  'node .claude/skills/run-emulator/scripts/emulator.test.mjs',
+  EMULATOR,
+  `${EMULATOR} unknown`,
+  `${EMULATOR} START`,
+  `${EMULATOR} start extra`,
+  `${EMULATOR}  start`,
+  `${EMULATOR} start `,
+  ` ${EMULATOR} start`,
+  `${EMULATOR} language fr`,
+  `${EMULATOR} screenshot`,
+  `${EMULATOR} screenshot ../greeting`,
+  `${EMULATOR} screenshot greeting.png`,
+  `${EMULATOR} screenshot --help`,
+  `${EMULATOR} screenshot $(cat app/x.kt)`,
+  `${EMULATOR} screenshot \`cat app/x.kt\``,
+  `${EMULATOR} screenshot $HOME`,
+  `${EMULATOR} start; cat app/x.kt`,
+  `${EMULATOR} start && cat app/x.kt`,
+  `${EMULATOR} start || cat app/x.kt`,
+  `${EMULATOR} start | cat`,
+  `${EMULATOR} start &`,
+  `${EMULATOR} start > app/x.kt`,
+  `${EMULATOR} start < app/x.kt`,
+  `${EMULATOR} start\n`,
+  `${EMULATOR} start\ncat app/x.kt`,
+  `${EMULATOR} start\r\ncat app/x.kt`,
+  `${EMULATOR} start # comment`,
+  `cat app/x.kt\n${EMULATOR} start`,
+  `cd app && ${EMULATOR} start`,
+  `LOCALAPPDATA=x ${EMULATOR} start`,
+  `bash -c "${EMULATOR} start"`,
+]
+
 for (const tool of ['Bash', 'PowerShell']) {
   for (const command of FORBIDDEN_COMMANDS) check('deny', 'android-dev', tool, { command }, 'Git limit')
   for (const command of HARMLESS_COMMANDS) check('allow', 'android-dev', tool, { command })
   for (const agent of ['po', 'product', undefined, 'Explore']) check('deny', agent, tool, { command: 'git push' }, 'Git limit')
-  check('deny', 'product', tool, { command: 'ls docs' }, 'run-emulator')
+  for (const command of EMULATOR_COMMANDS) check('allow', 'product', tool, { command })
+  for (const command of BLOCKED_FOR_PRODUCT) check('deny', 'product', tool, { command }, 'Shell limit for product')
 }
 
 check('deny', 'android-dev', 'Bash', { command: 'git -C $(pwd) commit' }, 'Git limit')
