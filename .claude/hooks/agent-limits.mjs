@@ -32,8 +32,8 @@ const WRITE_AREAS = {
     canAskForHarness: true,
   },
   product: {
-    paths: [/^docs\/features\/(.+\/)?(design|report)\.md$/, /^e2e\/./],
-    summary: 'design.md and report.md files under docs/features/, and e2e/',
+    paths: [/^docs\/features\/(.+\/)?(design|report)\.md$/, /^docs\/features\/(.+\/)?mockups\/./, /^e2e\/./],
+    summary: 'design.md and report.md files and mockups/ folders under docs/features/, and e2e/',
     advice: 'Report the change you need to po.',
     canAskForHarness: false,
   },

@@ -365,7 +365,7 @@ const PO_FILES = [
   'README.md',
   '.gitignore',
 ]
-const PRODUCT_FILES = [`${STORY}/design.md`, `${STORY}/report.md`, 'e2e/flow.yaml']
+const PRODUCT_FILES = [`${STORY}/design.md`, `${STORY}/report.md`, `${STORY}/mockups/index.html`, 'e2e/flow.yaml']
 const ANDROID_FILES = [
   `${STORY}/plan.md`,
   'app/src/Main.kt',

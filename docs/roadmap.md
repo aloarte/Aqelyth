@@ -33,9 +33,26 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 | Story | Content | Status | Closed | In `main` |
 |---|---|---|---|---|
-| `DS-01` | Brand document: a visual document with the colors, fonts, sizes, spacing, shapes and icon style, the way to tell modules apart and where the cyberpunk effects are allowed. The rest of the Design System derives from it | Pending | - | No |
-| `DS-02` | Atoms: basic elements, such as texts, buttons, text inputs, labels and tags | Pending | - | No |
-| `DS-03` | Molecules: components that reuse the atoms, such as section titles and error screens | Pending | - | No |
+| `DS-01` | Brand document: a visual document with the colors, fonts, sizes, spacing, shapes and icon style, the way to tell modules apart and where the cyberpunk effects are allowed. The rest of the Design System derives from it | In progress | - | No |
+| `DS-02` | Documentation: a Design System tab on the website with the whole brand document, and a page with the process: a summary, every version of the mockups and the decisions | Pending | - | No |
+| `DS-03` | Foundation: colors, text styles, sizes, pixel glyphs, action icons, the catalog app and the preview images | Pending | - | No |
+| `DS-04` | Main atoms: buttons, text, multi-line, number and duration inputs, checkbox, radio button, switch, segmented selector and tabs | Pending | - | No |
+| `DS-05` | Other atoms: closed dropdown, search field, chip, slider, stepper, badge, progress and loading, divider and pixel cell | Pending | - | No |
+| `DS-06` | Main molecules: section toolbar, bottom dock, form field, dropdown menu, section title, record card, tracker row, report entry, list row, month block and legend | Pending | - | No |
+| `DS-07` | Other molecules: date selector, month calendar, time picker, dialog, bottom sheet, snackbar, stat tile, animated text, and empty, loading and error states | Pending | - | No |
+
+`DS-01` is validated and approved by the stakeholder: the brand document, [v8](features/design-system/ds-01-brand-document/mockups/v8.html), the values in `docs/designsystem/design-system.md` and the [report](features/design-system/ds-01-brand-document/report.md). Next: merge it into `develop`, and then `DS-02`.
+
+For `DS-02`, the stakeholder wants:
+
+- A "Design System" tab next to the others, with the whole brand document as it is.
+- A link at the top of that tab to a page with the process: a summary of up to five points, and the links to the eight versions by round, with what was decided in each one.
+
+To discuss in `DS-02`:
+
+- How to publish the mockups, which are outside `site/`. Proposal: copy them when the website is published, without duplicates in the repository.
+- The website uses no JavaScript and no external fonts since `WEB-01`, but the mockups use both. Proposal: an exception only for the mockups.
+- Whether the style sheet of one or two slides, planned before, is still needed.
 
 There is only one theme: dark.
 
@@ -49,13 +66,13 @@ Before writing the spec of `DS-01`, `po` asks the stakeholder for:
 - What they want and what they do not want.
 - Their ideas for every part of the app.
 
-With that, `DS-01` also lists what the app is expected to need, above all Home and Trackers, to decide which components make sense in the Design System. `DS-02` may be split after that analysis.
+With that, `DS-01` also lists what the app is expected to need, above all Home and Trackers, to decide which components make sense in the Design System.
 
 ### 4. Home
 
 **Status:** pending, to be defined
 
-The entry point that opens each module. It is also expected to bring dependency injection with Hilt and the settings.
+The entry point that opens each module. It is also expected to bring dependency injection with Hilt and the settings. The settings include an "improve accessibility" option, off by default, that adds symbols to the mood colors.
 
 To discuss: whether the app opens straight into the trackers of the day while they are the only module.
 

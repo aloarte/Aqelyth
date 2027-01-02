@@ -15,7 +15,7 @@ A cyberpunk device or personal agent: retro-futuristic, but sober. The style nev
 ## Principles
 
 - **Simple first.** When style and clarity conflict, clarity wins.
-- **You always know where you are.** The open module must be easy to recognise. The way to do it is decided in the brand document. The starting point is one accent color per module, together with an icon and a name, while the rest of the interface stays the same.
+- **You always know where you are.** The open module must be easy to recognise. Each module has its own pixel glyph and name, shown in its toolbar. Modules have no color of their own: the whole app follows one color scheme.
 - **One Design System.** Modules differ only in what identifies them. They share components and never create their own style.
 - **The user owns the data.** Backups are encrypted files that the user keeps. They do not depend on Firebase.
 - **Modules first, connections later.** Each module is useful on its own. Showing data from several modules together comes once there are enough of them.

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqelyth mockup v1 - Graphite</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Oxanium:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1A1D20;--surf:#22262A;--line:#343A40;--out:#6B747C;--mut:#A3ADB5;--tx:#E6EBEF;--ac:#63D2DE;--hi:#F2A65A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101214;color:var(--tx);font:14px/1.35 "IBM Plex Sans",system-ui,sans-serif;padding:24px}
+h1,h2,.ox{font-family:Oxanium,"Segoe UI",sans-serif}
+h1{font-weight:300;font-size:30px}h2{font-weight:400;font-size:20px;margin:32px 0 12px}
+.note{color:var(--mut);max-width:760px;margin:6px 0}
+a{color:var(--ac)}
+.strip{display:flex;flex-wrap:wrap;gap:24px;background:var(--bg);border:1px solid var(--line);padding:16px;margin-top:12px}
+.sw{display:inline-block;width:92px;font-size:12px;margin:0 8px 8px 0;color:var(--mut)}
+.sw i{display:block;height:36px;border:1px solid var(--line);margin-bottom:4px}
+.scale{display:flex;gap:8px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+figcaption{color:var(--mut);font-size:12px;margin-top:8px;max-width:360px}
+.land+figcaption{max-width:780px}
+.phone{width:360px;height:780px;background:var(--bg);outline:1px solid var(--out);overflow:hidden;display:flex;flex-direction:column}
+.land{width:780px;height:360px}
+.st{height:24px;flex:none;display:flex;justify-content:space-between;padding:4px 16px;font:12px Oxanium,sans-serif;color:var(--mut)}
+.hd{height:64px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.land .hd{height:56px}
+.hd b{font:400 21px Oxanium,sans-serif}.hd small{margin-left:auto;font:12px Oxanium,sans-serif;color:var(--mut);letter-spacing:.1em}
+.btn{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--tx);font:300 24px Oxanium,sans-serif}
+.hd .btn:first-child{margin-left:-14px}
+.tabs{height:48px;flex:none;display:flex;border-bottom:1px solid var(--line)}
+.tabs span{flex:1;display:flex;align-items:center;justify-content:center;color:var(--mut);font:400 15px Oxanium,sans-serif}
+.tabs span.on{color:var(--tx);box-shadow:inset 0 -2px var(--ac)}
+.body{flex:1;min-height:0;overflow-y:auto;padding:8px 16px;scrollbar-width:none}
+.cap{font:400 12px Oxanium,sans-serif;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin:12px 0 4px}
+.kv{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--line)}
+.kv dt,.kv dd{padding:7px 0;border-bottom:1px solid var(--line)}
+.kv dt{font:400 12px/19px Oxanium,sans-serif;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.item{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid var(--line)}
+.item div{flex:1;min-width:0}.item b{display:block;font:400 16px Oxanium,sans-serif}.item span:not(.chk){font-size:13px;color:var(--mut)}
+.item code{font:12px Oxanium,sans-serif;color:var(--mut)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.top{display:flex;align-items:center;gap:10px;height:48px}
+.top div{flex:1;min-width:0}.top b{display:block;font:400 16px Oxanium,sans-serif}.top div span{display:block;font-size:12px;color:var(--mut)}
+.chk{width:48px;height:48px;flex:none;border-radius:6px;border:1px solid var(--out);display:flex;align-items:center;justify-content:center}
+svg{display:block;flex:none}
+.months{display:grid;grid-template-columns:repeat(3,103px);justify-content:space-between;align-content:start;row-gap:10px}
+.months p{font:400 12px/17px Oxanium,sans-serif;color:var(--mut);letter-spacing:.1em}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;font-size:12px;align-content:start}
+.leg span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.leg[data-leg=limit]{grid-template-columns:repeat(4,1fr)}
+.strip .leg{width:330px}
+.rail{display:flex;gap:16px;padding:0 16px}
+.rail .list{width:232px;flex:none}
+.rail .list .top{height:52px;border-bottom:1px solid var(--line)}
+.rail .list .sel{box-shadow:inset 3px 0 var(--ac);padding-left:8px}
+</style>
+</head>
+<body>
+<p class="note"><a href="index.html">Index</a> · <b>v1 Graphite</b> · <a href="v2-teal.html">v2 Teal monotheme</a> · <a href="v3-amber-log.html">v3 Amber log</a></p>
+<h1>v1 - Graphite</h1>
+<p class="note">The most sober option. Cool graphite grey; cyan appears only as "light" on active data (selected tab, selected row). Section hues are small and discreet: the glyph only. Tentative, nothing is approved. Example date: Wednesday 15 September 2027. All data is invented. Contrast ratios are hand estimates, not measured.</p>
+
+<div class="strip">
+ <div style="max-width:420px"><div class="cap">Greys and light</div>
+  <span class="sw"><i style="background:#1A1D20"></i>bg #1A1D20</span><span class="sw"><i style="background:#22262A"></i>surface #22262A</span><span class="sw"><i style="background:#343A40"></i>divider #343A40</span><span class="sw"><i style="background:#6B747C"></i>state line #6B747C</span><span class="sw"><i style="background:#A3ADB5"></i>muted #A3ADB5</span><span class="sw"><i style="background:#E6EBEF"></i>text #E6EBEF</span><span class="sw"><i style="background:#63D2DE"></i>cyan #63D2DE</span><span class="sw"><i style="background:#F2A65A"></i>attention #F2A65A</span>
+  <p class="note" style="font-size:12px">Estimates: text on bg 14:1, on surface 12.6:1; muted on bg 7.4:1, on surface 6.7:1; cyan on bg 9.5:1; state line on bg 3.5:1, on surface 3.2:1. Dividers are decorative.</p></div>
+ <div><div class="cap">Habit variants: one blue family</div>
+  <span class="sw"><i style="background:#8CC8F0"></i>#8CC8F0</span><span class="sw"><i style="background:#9DB2F5"></i>#9DB2F5</span><span class="sw"><i style="background:#72CFD6"></i>#72CFD6</span><br><span class="sw"><i style="background:#AEC0DA"></i>#AEC0DA</span><span class="sw"><i style="background:#ACA8F0"></i>#ACA8F0</span>
+  <div class="cap">Side by side, then in greyscale</div>
+  <div class="scale" data-scale="#8CC8F0,#9DB2F5,#72CFD6,#AEC0DA,#ACA8F0"></div>
+  <div class="scale" data-scale="#8CC8F0,#9DB2F5,#72CFD6,#AEC0DA,#ACA8F0" style="filter:grayscale(1)"></div></div>
+ <div><div class="cap">Type</div>
+  <p class="ox" style="font-weight:200;font-size:40px">15.09 · 1 h 20</p>
+  <p class="ox" style="font-size:18px">Oxanium: á é í ó ú ñ ü ¿ ¡ 0123456789</p>
+  <p>IBM Plex Sans: Ánimo, pingüino, año. ¿Qué tal? ¡Muy bien! á é í ó ú ñ ü</p></div>
+ <div><div class="cap">Habit and limit cells</div><div class="leg" id="legH"></div>
+  <div class="cap">Mood states: hue + mark + word</div><div class="leg" id="legM"></div></div>
+</div>
+
+<h2>Portrait, 360 x 780</h2>
+<div class="row">
+
+<figure><div class="phone" lang="es">
+ <div class="st"><span>09:41</span><span>AQL · 15.09.27</span></div>
+ <div class="hd"><b>Aqelyth</b><small>INICIO</small><button class="btn" aria-label="Ajustes"><i data-g="set" data-c="#E6EBEF"></i></button></div>
+ <div class="body">
+  <dl class="kv"><dt>Estado</dt><dd style="color:var(--hi)">&#9650; 3 pendientes</dd><dt>Fecha</dt><dd>Mié 15 sep 2027</dd><dt>Hoy</dt><dd>2 hábitos, 1 tarea</dd></dl>
+  <div class="cap">Secciones</div>
+  <div class="item"><i data-g="track" data-c="#63D2DE"></i><div><b>Seguimiento</b><span>2 de 4 hábitos hoy</span></div><code>SEG-01</code></div>
+  <div class="item"><i data-g="pet" data-c="#D9B98A"></i><div><b>Mascotas</b><span>Cambiar filtro hoy</span></div><code>MAS-02</code></div>
+  <div class="item"><i data-g="food" data-c="#A9C48A"></i><div><b>Comida y baño</b><span>2 registros hoy</span></div><code>COM-03</code></div>
+  <div class="item"><i data-g="sport" data-c="#E59A8A"></i><div><b>Deporte</b><span>Última sesión: lunes</span></div><code>DEP-04</code></div>
+  <div class="item"><i data-g="leisure" data-c="#B6A3E3"></i><div><b>Ocio</b><span>3 en la lista</span></div><code>OCI-05</code></div>
+  <div class="item"><i data-g="board" data-c="#8FC2A8"></i><div><b>Juegos de mesa</b><span>12 en la colección</span></div><code>MES-06</code></div>
+ </div>
+</div><figcaption>Home. One row per section with an identical structure; only the 7x7 glyph, its hue, the name and the code change.</figcaption></figure>
+
+<figure><div class="phone" lang="es">
+ <div class="st"><span>09:41</span><span>SEG-01</span></div>
+ <div class="hd"><button class="btn" aria-label="Atrás">&#8249;</button><i data-g="track" data-c="#63D2DE"></i><b>Seguimiento</b><button class="btn" aria-label="Nuevo" style="margin-left:auto">+</button></div>
+ <div class="tabs"><span class="on">Hoy</span><span>Ánimo</span></div>
+ <div class="body">
+  <div class="card"><div class="top"><i data-g="book" data-c="#8CC8F0"></i><div><b>Leer</b><span>Hecho hoy</span></div><i data-chk="1" data-c="#8CC8F0"></i></div><i data-weeks="0" data-n="25" data-cell="10" data-c="#8CC8F0"></i></div>
+  <div class="card"><div class="top"><i data-g="sugar" data-c="#9DB2F5"></i><div><b>Sin azúcar</b><span>Sin marcar</span></div><i data-chk="0"></i></div><i data-weeks="1" data-n="25" data-cell="10" data-c="#9DB2F5"></i></div>
+  <div class="card"><div class="top"><i data-g="stretch" data-c="#72CFD6"></i><div><b>Estirar</b><span>Hecho hoy</span></div><i data-chk="1" data-c="#72CFD6"></i></div><i data-weeks="2" data-n="25" data-cell="10" data-c="#72CFD6"></i></div>
+  <div class="card"><div class="top"><i data-g="phone" data-c="#AEC0DA"></i><div><b>Pantalla</b><span>1 h 20 min · límite 2 h</span></div><span class="chk ox" role="button" aria-label="Editar valor">&#9998;</span></div><i data-weeks="4" data-n="25" data-cell="10" data-c="#7CCB7A" data-limit="1"></i>
+   <div class="leg" data-leg="limit" style="margin:6px 0 2px"></div></div>
+  <div class="card"><div class="top"><i data-g="calm" data-c="#ACA8F0"></i><div><b>Meditar</b><span>Sin marcar</span></div><i data-chk="0"></i></div><i data-weeks="3" data-n="25" data-cell="10" data-c="#ACA8F0"></i></div>
+ </div>
+</div><figcaption>Today's trackers (the list scrolls). 25 weeks per card. The limit tracker uses green / amber / red plus a shape.</figcaption></figure>
+
+<figure><div class="phone" lang="es">
+ <div class="st"><span>09:41</span><span>SEG-01</span></div>
+ <div class="hd"><button class="btn" aria-label="Atrás">&#8249;</button><i data-g="track" data-c="#63D2DE"></i><b>Seguimiento</b><small>2027</small></div>
+ <div class="tabs"><span>Hoy</span><span class="on">Ánimo</span></div>
+ <div class="body">
+  <div class="months" data-months="12"></div>
+  <div class="leg" data-leg="mood" style="margin-top:12px;border-top:1px solid var(--line);padding-top:8px"></div>
+ </div>
+</div><figcaption>Mood year. Each month block is the touch target (about 103 x 105) and would open a large month view to edit a day.</figcaption></figure>
+
+<figure><div class="phone" lang="es">
+ <div class="st"><span>09:41</span><span>MAS-02</span></div>
+ <div class="hd"><button class="btn" aria-label="Atrás">&#8249;</button><i data-g="pet" data-c="#D9B98A"></i><b>Mascotas</b><button class="btn" aria-label="Nuevo" style="margin-left:auto">+</button></div>
+ <div class="tabs"><span class="on">Nube</span><span>Calendario</span></div>
+ <div class="body">
+  <dl class="kv"><dt>Especie</dt><dd>Gata</dd><dt>Edad</dt><dd>4 años</dd><dt>Vacuna</dt><dd>Próxima: 3 oct</dd><dt>Parásitos</dt><dd>Último: 28 ago</dd></dl>
+  <div class="cap">Cuidados</div>
+  <div class="item"><i data-g="food" data-c="#D9B98A"></i><div><b>Limpiar fuente</b><span>Hecho hace 2 días</span></div><i data-chk="0"></i></div>
+  <div class="item"><i data-g="set" data-c="#D9B98A"></i><div><b>Cambiar filtro</b><span style="color:var(--hi)">&#9650; Toca hoy</span></div><i data-chk="0"></i></div>
+  <div class="cap">Fuente limpia, 25 semanas</div>
+  <div class="card"><i data-weeks="2" data-n="25" data-cell="10" data-c="#D9B98A"></i></div>
+  <div class="cap">Próximo</div>
+  <div class="item"><i data-g="pet" data-c="#D9B98A"></i><div><b>Veterinario</b><span>Dom 3 oct, 17:30</span></div></div>
+ </div>
+</div><figcaption>Pets. Same header, label/value block, rows, check and cells as Trackers.</figcaption></figure>
+</div>
+
+<h2>Landscape, 780 x 360</h2>
+<div class="row">
+<figure><div class="phone land" lang="es">
+ <div class="hd"><button class="btn" aria-label="Atrás">&#8249;</button><i data-g="track" data-c="#63D2DE"></i><b>Seguimiento</b><small>HOY · 15.09.27</small></div>
+ <div class="rail">
+  <div class="list">
+   <div class="top"><i data-g="book" data-c="#8CC8F0"></i><div><b>Leer</b></div><i data-chk="1" data-c="#8CC8F0"></i></div>
+   <div class="top"><i data-g="sugar" data-c="#9DB2F5"></i><div><b>Sin azúcar</b></div><i data-chk="0"></i></div>
+   <div class="top"><i data-g="stretch" data-c="#72CFD6"></i><div><b>Estirar</b></div><i data-chk="1" data-c="#72CFD6"></i></div>
+   <div class="top sel"><i data-g="phone" data-c="#AEC0DA"></i><div><b>Pantalla</b><span>1 h 20 min</span></div></div>
+   <div class="top"><i data-g="calm" data-c="#ACA8F0"></i><div><b>Meditar</b></div><i data-chk="0"></i></div>
+  </div>
+  <div style="width:500px">
+   <div class="cap">Pantalla · 2027 · límite 2 h</div>
+   <i data-weeks="4" data-n="38" data-cell="11" data-c="#7CCB7A" data-limit="1"></i>
+   <dl class="kv" style="margin:12px 0"><dt>Hoy</dt><dd>1 h 20 min, dentro del límite</dd></dl>
+   <div class="leg" data-leg="limit" style="width:360px"></div>
+  </div>
+ </div>
+</div><figcaption>Landscape trackers: list on the left, the whole year to date of the selected tracker on the right.</figcaption></figure>
+
+<figure><div class="phone land" lang="es">
+ <div class="hd"><button class="btn" aria-label="Atrás">&#8249;</button><i data-g="track" data-c="#63D2DE"></i><b>Ánimo</b><small>2027</small></div>
+ <div style="display:flex;gap:18px;padding:10px 16px">
+  <div class="months" data-months="11" style="grid-template-columns:repeat(6,93px);width:594px;flex:none"></div>
+  <div class="leg" data-leg="mood" style="grid-template-columns:1fr;gap:12px;width:130px"></div>
+ </div>
+</div><figcaption>Landscape mood year: 6 x 2 blocks with the legend at the side.</figcaption></figure>
+</div>
+
+<script>
+var TODAY=258, BG='#1A1D20', OUT='#6B747C', TX='#E6EBEF';
+var MOOD=[['Muy bien','#5FD3E0','plus'],['Bien','#7CCB7A','dot'],['Inestable','#E3C45A','zig'],['Triste','#6F93E8','bar'],['Ira','#E8736B','cross'],['Fatal','#B48AE0','ring']];
+var NEAR='#E3C45A', OVER='#E8736B';
+var G={home:'0001000 0011100 0111110 1111111 0110110 0110110 0110110',track:'1101101 1101101 0000000 1101101 1101101 0000000 1101101',pet:'0100010 1110111 0100010 0011100 0111110 1111111 0110110',food:'0001000 0011100 0001000 0000000 1111111 0111110 0011100',sport:'0000000 0001000 0011000 1110101 0000111 0000010 0000000',leisure:'0100000 0110000 0111100 0111110 0111100 0110000 0100000',board:'1111111 1000001 1010001 1001001 1000101 1000001 1111111',set:'0010000 1111111 0010000 0000000 0000100 1111111 0000100',book:'0000000 1110111 1001001 1001001 1001001 1111111 0001000',sugar:'0001000 0010100 0100010 1000001 0100010 0010100 0001000',stretch:'0001000 1001001 0111110 0001000 0010100 0100010 0100010',phone:'0111110 0100010 0100010 0100010 0100010 0101010 0111110',calm:'0001000 0000000 0001110 0010101 0010101 0100011 1111111'};
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+var H=[],S=[0],M=[0];
+[.8,.55,.7,.4].forEach(function(p,i){var r=rnd(1009+i*7919),a=[0];for(var k=0;k<20;k++)r();for(var d=1;d<=365;d++)a.push(r()<p?1:0);a[TODAY]=[1,0,1,0][i];H.push(a)});
+var rs=rnd(4201),rm=rnd(7717);
+for(var k=0;k<20;k++){rs();rm()}
+for(var d=1;d<=365;d++){var v=rs(),w=rs();S.push(v<.06?null:50+Math.floor(w*115));var x=rm(),y=rm();M.push(x<.05?null:y<.18?0:y<.58?1:y<.7?2:y<.82?3:y<.9?4:5)}
+S[TODAY]=80;M[TODAY]=1;
+function R(x,y,s,a){return '<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" rx="2" '+a+'/>'}
+function hollow(x,y,s){return R(x+.5,y+.5,s-1,'fill="none" stroke="'+OUT+'"')}
+function path(d,c,w){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+(w||1.6)+'" fill="none"/>'}
+function cell(x,y,s,st,c){
+ var m=x+s/2,n=y+s/2;
+ if(st=='done')return R(x,y,s,'fill="'+c+'"');
+ if(st=='miss')return hollow(x,y,s);
+ if(st=='none')return hollow(x,y,s)+'<circle cx="'+m+'" cy="'+n+'" r="1.6" fill="'+OUT+'"/>';
+ if(st=='near')return R(x+.5,y+.5,s-1,'fill="none" stroke="'+NEAR+'"')+'<path d="M'+x+' '+(y+s)+'H'+(x+s)+'V'+y+'Z" fill="'+NEAR+'"/>';
+ if(st=='over')return R(x,y,s,'fill="'+OVER+'"')+path('M'+(x+2)+' '+(y+2)+'L'+(x+s-2)+' '+(y+s-2)+'M'+(x+s-2)+' '+(y+2)+'L'+(x+2)+' '+(y+s-2),BG,1.8);
+ return '<circle cx="'+m+'" cy="'+n+'" r="1" fill="'+OUT+'"/>';
+}
+function mood(x,y,s,v){
+ if(v===null)return hollow(x,y,s);
+ var k=MOOD[v][2],o=R(x,y,s,'fill="'+MOOD[v][1]+'"'),a=x+2.5,b=x+s-2.5,t=y+2.5,u=y+s-2.5,m=x+s/2,n=y+s/2;
+ if(k=='plus')o+=path('M'+a+' '+n+'H'+b+'M'+m+' '+t+'V'+u,BG);
+ if(k=='dot')o+='<circle cx="'+m+'" cy="'+n+'" r="2" fill="'+BG+'"/>';
+ if(k=='zig')o+=path('M'+a+' '+(n+2)+'L'+(a+m)/2+' '+(n-2)+'L'+(m+b)/2+' '+(n+2)+'L'+b+' '+(n-2),BG,1.4);
+ if(k=='bar')o+=path('M'+a+' '+(u-.5)+'H'+b,BG,2.4);
+ if(k=='cross')o+=path('M'+a+' '+t+'L'+b+' '+u+'M'+b+' '+t+'L'+a+' '+u,BG);
+ if(k=='ring')o+=R(x+3,y+3,s-6,'fill="none" stroke="'+BG+'" stroke-width="1.5"');
+ return o;
+}
+function ring(x,y,s){return R(x-1.5,y-1.5,s+3,'fill="none" stroke="'+TX+'"')}
+function svg(w,h,body,label){return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+body+'</svg>'}
+function limitState(v){return v===null?'none':v<=105?'done':v<=135?'near':'over'}
+function grid(i,n,s,c,limit){
+ var o='',first=37-n+1;
+ for(var w=0;w<n;w++)for(var k=0;k<7;k++){
+  var d=(first+w)*7+k-3,x=2+w*(s+2),y=2+k*(s+2);if(d<1)continue;
+  var st=d>TODAY?'future':limit?limitState(S[d]):H[i][d]?'done':'miss';
+  o+=cell(x,y,s,st,c);if(d==TODAY)o+=ring(x,y,s);
+ }
+ return svg(n*(s+2)+2,7*(s+2)+2,o,'Historial por semanas');
+}
+function months(el){
+ var len=[31,28,31,30,31,30,31,31,30,31,30,31],nm=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'],s=+el.dataset.months,g=s<12?2:2.5,start=1,html='';
+ len.forEach(function(L,mi){
+  var off=(start-1+4)%7,o='',rows=Math.ceil((off+L)/7);
+  for(var j=0;j<L;j++){var d=start+j,p=off+j,x=2+(p%7)*(s+g),y=2+Math.floor(p/7)*(s+g);
+   o+=d>TODAY?cell(x,y,s,'future'):mood(x,y,s,M[d]);if(d==TODAY)o+=ring(x,y,s);}
+  html+='<div role="button" aria-label="'+nm[mi]+' 2027"><p>'+nm[mi]+'</p>'+svg(7*(s+g)-g+4,rows*(s+g)-g+4,o,nm[mi])+'</div>';start+=L;
+ });
+ el.innerHTML=html;
+}
+function item(ic,t){return '<span>'+svg(16,16,ic,t)+t+'</span>'}
+var legH=item(cell(2,2,12,'done','#8CC8F0'),'Hecho')+item(cell(2,2,12,'miss'),'No hecho')+item(cell(2,2,12,'future'),'Futuro')+item(cell(2,2,12,'done','#343A40')+ring(2,2,12),'Hoy');
+var legL=item(cell(2,2,12,'done','#7CCB7A'),'Dentro')+item(cell(2,2,12,'near'),'Cerca')+item(cell(2,2,12,'over'),'Pasado')+item(cell(2,2,12,'none'),'Sin dato');
+var legM=MOOD.map(function(m,i){return item(mood(2,2,12,i),m[0])}).join('')+item(mood(2,2,12,null),'Sin registro')+item(cell(2,2,12,'future'),'Futuro');
+document.getElementById('legH').innerHTML=legH+legL;
+document.getElementById('legM').innerHTML=legM;
+document.querySelectorAll('[data-leg]').forEach(function(e){e.innerHTML=e.dataset.leg=='mood'?legM:legL});
+document.querySelectorAll('[data-scale]').forEach(function(e){e.innerHTML=e.dataset.scale.split(',').map(function(c,i){return grid(i%4,5,10,c)}).join('')});
+document.querySelectorAll('[data-weeks]').forEach(function(e){e.outerHTML=grid(+e.dataset.weeks,+e.dataset.n,+e.dataset.cell,e.dataset.c,e.dataset.limit)});
+document.querySelectorAll('[data-months]').forEach(months);
+document.querySelectorAll('[data-g]').forEach(function(e){var o='',b=G[e.dataset.g].split(' ').join('');for(var i=0;i<49;i++)if(b[i]=='1')o+='<rect x="'+(i%7)*4+'" y="'+Math.floor(i/7)*4+'" width="3.4" height="3.4" fill="'+e.dataset.c+'"/>';e.outerHTML='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">'+o+'</svg>'});
+document.querySelectorAll('[data-chk]').forEach(function(e){var on=e.dataset.chk=='1',c=e.dataset.c;e.outerHTML='<span class="chk" role="checkbox" aria-checked="'+on+'" aria-label="Marcar"'+(on?' style="background:'+c+';border-color:'+c+'"':'')+'>'+svg(20,20,path('M3 10l5 5 9-10',on?BG:OUT,2.4),'')+'</span>'});
+</script>
+</body>
+</html>
