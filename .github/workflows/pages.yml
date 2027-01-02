@@ -6,6 +6,7 @@ on:
       - develop
     paths:
       - site/**
+      - docs/features/design-system/ds-01-brand-document/mockups/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -27,6 +28,20 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
+
+      - name: Copy the mockups into the site
+        run: |
+          mkdir -p site/design-system
+          cp -r docs/features/design-system/ds-01-brand-document/mockups site/design-system/
+
+      - name: Check that every local link has its file
+        shell: bash
+        run: |
+          find site -name '*.html' | while read -r page; do
+            grep -oE '(href|src)="[^"#:]+"' "$page" | cut -d '"' -f 2 | while read -r link; do
+              test -e "$(dirname "$page")/$link" || { echo "$page: $link does not exist"; exit 1; }
+            done
+          done
 
       - name: Set up Pages
         uses: actions/configure-pages@v6
