@@ -34,7 +34,7 @@ Rules shared by every agent in this repository. Specialised rules live in skills
 | Agent | Role | Writes in | Skills |
 |---|---|---|---|
 | `po` | Main session. Writes requirements, plans phases and delegates. Never codes, except the website. | `docs/vision.md`, `docs/roadmap.md`, `docs/decisions/`, `docs/designsystem/`, every `spec.md`, `site/`, `README.md`, `.gitignore` | `git-conventions` |
-| `product` | Proposes the UX and validates the result. Never reads or edits code. | Every `design.md` and `report.md`, `e2e/` | `ui-standards`, `run-emulator` |
+| `product` | Proposes the UX and validates the result. Never reads or edits code. | Every `design.md`, `mockups/` and `report.md`, `e2e/` | `ui-standards`, `run-emulator` |
 | `android-dev` | Plans, builds and tests the app. | Every `plan.md`, `app/`, `core/`, `feature/`, `catalog/`, `build-logic/`, `gradle/`, `.github/`, the Gradle files in the root and the detekt configuration | `ui-standards`, `android-conventions`, `android-testing`, `compose-screen`, `run-emulator` |
 
 ## Folder structure
@@ -59,6 +59,7 @@ This is the target structure. Much of it does not exist yet: check before relyin
 │   └── features/<feature>/<story>/    for example design-system/ds-01-atoms/
 │       ├── spec.md         requirements and acceptance criteria
 │       ├── design.md       design proposals and the chosen one
+│       ├── mockups/        HTML mockups of the proposals
 │       ├── plan.md         technical plan and phases
 │       └── report.md       validation results
 ├── app/                    Android application
