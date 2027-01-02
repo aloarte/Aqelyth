@@ -128,7 +128,8 @@ ul {
 
 #tab-overview:checked ~ #overview,
 #tab-stories:checked ~ #stories,
-#tab-backlog:checked ~ #backlog {
+#tab-backlog:checked ~ #backlog,
+#tab-design-system:checked ~ #design-system {
   display: block;
 }
 
@@ -342,9 +343,41 @@ details[open] .epic::before {
   min-width: 0;
 }
 
+/* Design System */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links a {
+  padding: 12px 0;
+  color: var(--blue);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--blue);
+}
+
+/* The height leaves part of the page visible, to scroll outside the document. */
+.document {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
 footer {
   margin-top: 24px;
   color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .tabs > label {
+    padding: 8px;
+  }
 }
 
 @media (max-width: 900px) {
