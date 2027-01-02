@@ -43,7 +43,7 @@ What will be built and in which order. The reasons behind it are in the [vision]
 
 `DS-01` left the brand document, [v8](features/design-system/ds-01-brand-document/mockups/v8.html), the values in `docs/designsystem/design-system.md` and its [report](features/design-system/ds-01-brand-document/report.md).
 
-`DS-02` is in development: its [spec](features/design-system/ds-02-documentation/spec.md) and its [plan](features/design-system/ds-02-documentation/plan.md) are approved. Phase 1, the publication, is in progress.
+`DS-02` is in development: its [spec](features/design-system/ds-02-documentation/spec.md) and its [plan](features/design-system/ds-02-documentation/plan.md) are approved. Its three phases are approved, and its [report](features/design-system/ds-02-documentation/report.md) has no failures. Next: merge it into `develop` and check the published website.
 
 There is only one theme: dark.
 

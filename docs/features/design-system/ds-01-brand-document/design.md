@@ -12,6 +12,8 @@ Three variants of a data-terminal direction with calm cards.
 | `v2` Teal | One teal tint, thin lettering, hairlines, status page as home |
 | `v3` Amber log | Warm grey, daily report as home, dock, one day axis shared by all trackers |
 
+**Why the structure of `v3`:** the stakeholder liked its general lines the most: the tabs, and how it follows the year and the trackers. `v2` was too monochrome, all in blue and green tones.
+
 ## Round 2: components and color
 
 All three started from the structure of `v3`, with square controls, one scheme for the whole app, pure color in the calendars and a component sheet.
@@ -32,6 +34,12 @@ All three started from the structure of `v3`, with square controls, one scheme f
 - Tabs of `v6`.
 - Section toolbar of `v5`, with a continuous straight line.
 - Record card of `v5`, with the lit left line of `v6`.
+
+Reasons given by the stakeholder, who adds that in the end these are personal decisions:
+
+- Colors of `v4`: they fit a sober, retro-futuristic look, and the stakeholder likes teal a lot.
+- Components of `v5`: the shapes of the buttons, radio buttons, switches and the other controls felt right together.
+- Tabs of `v6`: their cut at the bottom reminded the stakeholder of a cyberpunk video game.
 
 ## Reviews of `v7`
 
@@ -132,6 +140,8 @@ Chakra Petch is not monospaced, so text has less of a terminal look than with a 
 
 **Approved in the spec.** A molecule that writes a text letter by letter. `v8` has a panel in Molecules with two playable examples, and plays it once on the Pets screen.
 
+**Why:** for the cyberpunk feel of a terminal that writes by itself.
+
 | Value | Setting |
 |---|---|
 | Record card | about 1.4 s, never over 1.5 s; 1 letter every 24 ms in the example (59 letters) |
@@ -191,6 +201,8 @@ Options shown before and not chosen: full with a cross, full with a bar, and a f
 ## Tabs: chosen
 
 **Chosen by the stakeholder.** Every tab, selected or not, is cut at the bottom on the sides that touch another tab: right for the first, left for the last, both for a middle one. Each tab has its own fill, with a 4 dp gap and no common track.
+
+**Why the cut:** first seen in the tabs of `v6`, it reminded the stakeholder of a cyberpunk video game.
 
 ## Bottom dock: B chosen
 

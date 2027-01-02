@@ -21,10 +21,10 @@ Out of scope:
 
 ## Rules
 
-- The pages in `site/` use no JavaScript and no external fonts, as decided in `WEB-01`. The mockups are an exception: they keep both, because they are shown as they were designed. The process page is next to them and has the look of the brand document, with its fonts but without JavaScript.
+- The pages in `site/` use no JavaScript and no external fonts, as decided in `WEB-01`. The mockups are an exception: they keep both, because they are shown as they were designed. The process page is next to them, but it is part of the website: it has the look of the other tabs, with the same style sheet, and uses no JavaScript and no external fonts.
 - The process page only tells decisions and reasons that are recorded in `DS-01`. It does not invent any.
-- All the text written for the website is in English. The first round, `v1` to `v3`, keeps its example screens in Spanish.
-- When the website is opened from the repository, without publishing it, the mockups are not in it and the document does not load.
+- All the text written for the website is in English. The first two rounds, `v1` to `v6`, keep their example screens in Spanish.
+- When the website is opened from the repository, without publishing it, the mockups are not in it and the document does not load. The process page opens, but without its styles. The preview of the plan shows everything.
 
 ## Content of the process
 
@@ -100,9 +100,17 @@ DS-02.8 Update the mockups
   THEN the published website shows it without any manual step
 ```
 
+```
+DS-02.9 Never publish broken links
+  GIVEN a version linked from the website is missing
+  WHEN the website is going to be published
+  THEN the publication fails
+  AND the previous website stays as it was
+```
+
 ## Process
 
-- There is no separate design step: the tab follows the look of the current website, and the process page the look of the brand document. The stakeholder reviews the process page in the browser before it is accepted.
+- There is no separate design step: the tab and the process page follow the look of the current website. The stakeholder reviews the process page in the browser before it is accepted.
 - `po` writes the tab in `site/`, `product` the process page in the folder of the mockups, and `android-dev` changes the publication, in `.github/`.
 - DS-02.8 does not block the story. It is confirmed with the next real change to the mockups.
 - There is no Android code, so there is no test coverage.

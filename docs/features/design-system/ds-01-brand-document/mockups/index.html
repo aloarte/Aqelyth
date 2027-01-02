@@ -3,39 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aqelyth DS-01 mockups, all rounds</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Oxanium:wght@300;400&display=swap" rel="stylesheet">
+<title>Aqelyth: how the design was decided</title>
+<link rel="stylesheet" href="../../style.css">
 <style>
-body{background:#16181A;color:#E6EBEF;font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px}
-h1{font:300 30px Oxanium,"Segoe UI",sans-serif}
-a{display:block;border:1px solid #6B747C;border-radius:8px;padding:16px;margin:12px 0;color:#E6EBEF;text-decoration:none}
-a b{display:block;font:400 20px Oxanium,"Segoe UI",sans-serif;color:#63D2DE}
-p,li{color:#A3ADB5}
+/* Only what the website does not have, with its variables */
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.tap{display:inline-flex;align-items:center;min-height:48px}
+h3{font-size:14px;margin:0 0 8px}
+.content{padding:16px}
+.content>:last-child{margin-bottom:0}
+.table>h3.group-title{border-top:1px solid var(--border)}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.grid.three,.grid.two{grid-template-columns:minmax(0,1fr)}}
+.card ul li+li{margin-top:4px}
+.card.decision{border-left:4px solid var(--green)}
+.content>.decision{margin-bottom:16px}
+.decision strong{display:block;font-size:16px;line-height:1.4;margin:8px 0}
+.decision>strong:last-child{margin-bottom:0}
+.samples{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.samples i{width:32px;height:32px;border:1px solid var(--muted);border-radius:3px}
+/* the limit drawings keep the background of the app in both modes */
+.cells{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 12px;padding:12px;background:#1A1D1F;color:#E8ECEE;border:1px solid var(--muted);border-radius:6px}
+.cells span{display:flex;align-items:center;gap:8px}
+.final{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 16px;text-align:center;border:2px solid var(--blue);border-radius:6px;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
-<h1>Aqelyth · DS-01 · mockups</h1>
-<h2>Brand document</h2>
-<a href="v8.html"><b>v8 · Brand document (approved)</b>Identity values, every atom and molecule with its states, and example screens. Oxanium and Chakra Petch, and the animated text.</a>
-<a href="v7.html"><b>v7 · Previous version</b>Replaced by v8; kept to compare.</a>
-<h2>Round 2</h2>
-<p>All three start from the structure of v3, with square controls, one colour scheme for the whole app, pure colour in the calendars and a component sheet (atoms and molecules). Nothing here is approved.</p>
-<a href="v4-slate.html"><b>v4 · Slate</b>Cool graphite with a muted teal. Outlined fields, block tabs.</a>
-<a href="v5-tide.html"><b>v5 · Tide</b>A calmer v2: blue-teal tinted surfaces. Filled fields, pixel-marker tabs.</a>
-<a href="v6-iris.html"><b>v6 · Iris</b>Violet-grey with iris. Underlined fields, boxed tabs, cut corners.</a>
-<p>Things to compare: toolbar, tabs and text fields; whether the six mood colours can be told apart in the year; whether the tracker colours are different enough.</p>
-<h2>Round 1 (kept as reference)</h2>
-<p>Three variants of direction B (Case File) with touches of C (Quiet Signal). Same invented data and same example date (Wednesday 15 September 2027), so they can be compared. The screen text is in Spanish. Nothing here is approved.</p>
-<a href="v1-graphite.html"><b>v1 · Graphite</b>Look at how quiet it is: grey interface, cyan only as light, section hue on the glyph.</a>
-<a href="v2-teal.html"><b>v2 · Teal monotheme</b>Look at the closeness to the phone capture: one tint, thin lettering, orange only for "pending".</a>
-<a href="v3-amber-log.html"><b>v3 · Amber log</b>Look at the structure: daily report, fixed dock, one shared day axis for all trackers.</a>
-<p>Things to compare:</p>
+<main>
+<a class="tap" href="../../index.html" target="_top">Back to the website</a>
+
+<header class="page-header">
+<h1>How the design was decided</h1>
+<span class="muted">Aqelyth, from first proposals to final document</span>
+</header>
+<p>Aqelyth is a personal agent app for Android with a sober, retro-futuristic look. This page shows how that look was decided in five steps: what was tried, what was chosen and why. All the data in the examples is invented.</p>
+
+<section class="table" aria-labelledby="s1">
+<h2 class="group-title" id="s1">Step 1 of 5. Round 1: finding the direction</h2>
+<div class="content">
+<p>Three takes on a data terminal with calm cards, all showing the same kind of content: a home screen, habit trackers and a mood calendar. Their example screens are in Spanish.</p>
+<div class="grid three">
+<article class="card">
+<h3><span class="code">v1</span> Graphite</h3>
+<div class="samples" role="img" aria-label="Colors of v1: dark cool grey, grey, cyan, near white"><i style="background:#1A1D20"></i><i style="background:#22262A"></i><i style="background:#63D2DE"></i><i style="background:#E6EBEF"></i></div>
+<p class="description">Cool grey cards, with cyan used only as light. Each section has its own color on its icon.</p>
+<a class="tap" href="v1-graphite.html">Open v1, Graphite</a>
+</article>
+<article class="card">
+<h3><span class="code">v2</span> Teal</h3>
+<div class="samples" role="img" aria-label="Colors of v2: very dark teal, teal, bright turquoise, near white"><i style="background:#10282B"></i><i style="background:#2C555A"></i><i style="background:#6FE3E1"></i><i style="background:#E4F6F4"></i></div>
+<p class="description">A single teal tint, thin lettering and fine rules. The home screen is a status page.</p>
+<a class="tap" href="v2-teal.html">Open v2, Teal</a>
+</article>
+<article class="card">
+<h3><span class="code">v3</span> Amber log</h3>
+<div class="samples" role="img" aria-label="Colors of v3: dark warm grey, brown grey, amber, cream"><i style="background:#201D1A"></i><i style="background:#2A2622"></i><i style="background:#F0B45A"></i><i style="background:#F1E9DC"></i></div>
+<p class="description">Warm grey. A daily report as home screen, a fixed bar at the bottom and one shared row of days for all the trackers.</p>
+<a class="tap" href="v3-amber-log.html">Open v3, Amber log</a>
+</article>
+</div>
+<div class="card decision">
+<span class="status done">Decision</span>
+<strong>Keep the structure of v3: the daily report, the bottom bar and one row of days for all the trackers.</strong>
+<p><b>Why:</b> its general lines convinced the most: the tabs, and the way it follows the year and the trackers. v2 was too monochrome, all in blue and green tones.</p>
+</div>
+</div>
+</section>
+
+<section class="table" aria-labelledby="s2">
+<h2 class="group-title" id="s2">Step 2 of 5. Round 2: color and components</h2>
+<div class="content">
+<p>With the structure settled, this round was about color and about how each control looks. All three share square controls, one color scheme for the whole app, pure color in the calendars and a sheet with every component. Their example screens are still in Spanish.</p>
+<div class="grid three">
+<article class="card">
+<h3><span class="code">v4</span> Slate</h3>
+<div class="samples" role="img" aria-label="Colors of v4: graphite, dark grey, muted teal, near white"><i style="background:#1A1D1F"></i><i style="background:#23272A"></i><i style="background:#63BDB2"></i><i style="background:#E8ECEE"></i></div>
+<p class="description">Graphite and muted teal. Near-square corners, outlined text fields and tabs as solid blocks.</p>
+<a class="tap" href="v4-slate.html">Open v4, Slate</a>
+</article>
+<article class="card">
+<h3><span class="code">v5</span> Tide</h3>
+<div class="samples" role="img" aria-label="Colors of v5: dark blue teal, slate blue, soft teal, near white"><i style="background:#1A242A"></i><i style="background:#223038"></i><i style="background:#7CB8C4"></i><i style="background:#E7F0F2"></i></div>
+<p class="description">A blue-teal tint. Rounded squares, filled text fields, tabs marked by small squares and a row of pixels under the top bar.</p>
+<a class="tap" href="v5-tide.html">Open v5, Tide</a>
+</article>
+<article class="card">
+<h3><span class="code">v6</span> Iris</h3>
+<div class="samples" role="img" aria-label="Colors of v6: dark violet grey, violet grey, soft violet, near white"><i style="background:#1D1C24"></i><i style="background:#272531"></i><i style="background:#ABA2EA"></i><i style="background:#EEECF5"></i></div>
+<p class="description">Violet grey with a soft violet. Cut corners, dashed lines, underlined text fields and boxed tabs.</p>
+<a class="tap" href="v6-iris.html">Open v6, Iris</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="table" aria-labelledby="s3">
+<h2 class="group-title" id="s3">Step 3 of 5. The mix</h2>
+<div class="content">
+<p>No version won as a whole. Each one gave its best parts. This is an app for one person, so personal taste is a valid reason.</p>
+<div class="card decision">
+<span class="status done">Decision</span>
+<strong>The colors of v4, most components of v5, and from v6 the tabs and the lit line of the summary card.</strong>
+</div>
+</div>
 <ul>
-<li>Can you tell the habit trackers apart by their color variant? See the greyscale row at the top of each page.</li>
-<li>Do the six mood states read well, with their marks?</li>
-<li>Cards (v1), hairlines (v2) or a shared day axis (v3)?</li>
-<li>Do sections need their own hue (v1), or are glyph and name enough (v2, v3)?</li>
+<li class="item"><div><b>From v4:</b> graphite with a blue-green tint and a muted teal as the signature color.<span class="description"><b>Why:</b> it fits a sober, retro-futuristic look, and teal is a personal favorite.</span></div></li>
+<li class="item"><div><b>From v5:</b> buttons, checkboxes, switches, selectors, menus, chips, slider, tracker rows and everything not named here.<span class="description"><b>Why:</b> the shapes of the buttons, radio buttons, switches and other controls felt right together.</span></div></li>
+<li class="item"><div><b>From v5, adjusted:</b> text fields keep the bottom bar that highlights focus and errors, now with four matching corners. The top bar of each section has a continuous line instead of a row of dots.</div></li>
+<li class="item"><div><b>From v6:</b> the tabs, and a lit line on the left of the summary card of v5.<span class="description"><b>Why the tabs:</b> their cut at the bottom brought to mind a cyberpunk video game.</span></div></li>
+<li class="item"><div class="muted">The rules of the look were also set: dark but never black, one color scheme for the whole app, and no imitation of a physical device. Sections have no color of their own; you recognise them by their top bar, pixel icon and name.</div></li>
 </ul>
-<p>Open the files in a desktop browser. Fonts load from Google Fonts; without a connection a system font is used and the layout may differ.</p>
+</section>
+
+<section class="table" aria-labelledby="s4">
+<h2 class="group-title" id="s4">Step 4 of 5. Refinement: v7</h2>
+<div class="content">
+<p>The mix became one version, now in English, and was reviewed several times. These are the main decisions.</p>
+<p><a class="tap" href="v7.html">Open v7</a></p>
+<div class="grid two">
+
+<article class="card decision">
+<span class="status done">Decision: mood colors</span>
+<strong>Six clearly different colors of even weight, with blue for sad and red for angry.</strong>
+<div class="samples" role="img" aria-label="Mood colors from very good to awful: teal, green, gold, blue, red, purple"><i style="background:#57C7C0"></i><i style="background:#8FBF7A"></i><i style="background:#D3AE5C"></i><i style="background:#5B8FD0"></i><i style="background:#D4655F"></i><i style="background:#9A74C4"></i></div>
+<p><b>Why:</b> each mood gets a hue with its own name.</p>
+<p><b>Not chosen:</b> a stepped set, where "very good" was hard to tell apart, and a teal family, where the two good moods shared a hue.</p>
+<p><b>Trade-off:</b> in greyscale only two levels remain, so the legend and the selected day also say the mood in words.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: one palette</span>
+<strong>Trackers and mood share ten colors, and a tracker can use any of them, red included.</strong>
+<div class="samples" role="img" aria-label="The ten colors: red, orange, gold, olive, green, forest, teal, blue, purple, orchid"><i style="background:#D4655F"></i><i style="background:#D98752"></i><i style="background:#D3AE5C"></i><i style="background:#A3A84F"></i><i style="background:#8FBF7A"></i><i style="background:#4FA873"></i><i style="background:#57C7C0"></i><i style="background:#5B8FD0"></i><i style="background:#9A74C4"></i><i style="background:#C877B8"></i></div>
+<p><b>Why:</b> trackers and mood should share one range of colors. A red tracker is not mistaken for an error, because an error always has an icon and text.</p>
+<p><b>Not chosen:</b> a separate set for trackers. One of its versions was too light to recognise the marks inside the colored squares.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: daily limits</span>
+<strong>A day within the limit is a full square, near it a half-full square, over it an empty square with a cross, always in the tracker's color.</strong>
+<div class="cells">
+<span><svg width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#C877B8"/></svg>Within</span>
+<span><svg width="24" height="24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="none" stroke="#C877B8"/><path d="M1 12h22v6a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5z" fill="#C877B8"/></svg>Near</span>
+<span><svg width="24" height="24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="none" stroke="#C877B8"/><path d="M7 7l10 10M17 7L7 17" stroke="#C877B8" stroke-width="2.5"/></svg>Over</span>
+</div>
+<p><b>Why:</b> the shape tells the three apart, without depending on color.</p>
+<p><b>Not chosen:</b> a full square with a cross, a full square with a bar, and a fill that rises with the use.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: navigation bar</span>
+<strong>The bottom bar shows a small pixel icon beside a three-letter code, and the selected section is a solid block.</strong>
+<p><b>Why:</b> the selection had to stay distinct from the tabs above it; the cut corners of the tabs keep them apart.</p>
+<p><b>Not chosen:</b> icon above code, a floating console with corner brackets, and three other ways to mark the selection.</p>
+<p>The codes (HOM, TRK, PET, SYS) are the same in every language, and screen readers say the full name.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: tabs</span>
+<strong>Every tab is cut at the bottom on the sides that touch another tab.</strong>
+<p><b>Why:</b> the cut, first seen in v6, has the feel of a cyberpunk video game.</p>
+<p>Selected or not, each tab has its own fill and stands apart, with no common track behind them.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: time picker</span>
+<strong>Large thin digits without a box, with arrows and a short bar under the part being typed.</strong>
+<p><b>Why:</b> boxes around the numbers did not convince. It is an accepted exception to the look of other inputs, because it is a complex control.</p>
+<p><b>Not chosen:</b></p>
+<ul>
+<li>Two columns in one frame: still a box.</li>
+<li>Digits drawn in pixels: they would not follow the phone's font setting by themselves.</li>
+<li>Previous and next values dimmed: too tall for a phone held sideways.</li>
+</ul>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: accessibility symbols</span>
+<strong>An optional setting cuts a symbol out of each mood color, so the color stays whole around it.</strong>
+<p><b>Why:</b> so that color is not the only clue for someone who needs more. The setting is off by default.</p>
+<p><b>Not chosen:</b> an empty outlined square with a colored symbol. It left little color in the calendar and looked too much like "over the limit".</p>
+</article>
+
+</div>
+</div>
+<h3 class="group-title">Also settled along the way</h3>
+<ul>
+<li class="item"><div>An empty square means "not done"; with a dot in the middle, "no record".</div></li>
+<li class="item"><div>Only text fields show that they are focused. Screen readers draw their own focus.</div></li>
+<li class="item"><div>Error messages use the same red as the field, with a warning icon.</div></li>
+<li class="item"><div>Four components were added after comparing with Material 3, Google's design system: month calendar, time picker, badge and search field.</div></li>
+<li class="item"><div>Diamond-shaped radio buttons and the few, short effects stay.</div></li>
+</ul>
+</section>
+
+<section class="table" aria-labelledby="s5">
+<h2 class="group-title" id="s5">Step 5 of 5. The brand document: v8</h2>
+<div class="content">
+<p>The last version changed the fonts, added one component and separated the document's own notes from the app.</p>
+<div class="grid two">
+
+<article class="card decision">
+<span class="status done">Decision: fonts</span>
+<strong>Two fonts: Oxanium for titles, codes and large numbers, Chakra Petch for reading text.</strong>
+<p><b>Why:</b> IBM Plex Sans looked like any normal app. IBM Plex Mono had digits that were too round and a dotted zero that could not be removed.</p>
+<p><b>Not chosen:</b> those two; IBM Plex Mono letters with Oxanium digits, because mixing two fonts inside one text was too complex; Share Tech Mono; and Oxanium alone.</p>
+<p><b>Trade-off:</b> Chakra Petch gives less of a terminal look than a fixed-width font, and its digits may not all be equally wide.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: animated text</span>
+<strong>A few texts are written letter by letter, like on a terminal: summary cards and long generated texts.</strong>
+<p><b>Why:</b> for the cyberpunk feel of a terminal that writes by itself.</p>
+<p>It takes at most 1.5 seconds for a card and 2.5 for a long text. The first version, under 1 second, was too fast. A tap shows the whole text, the phone's "reduce motion" setting turns the effect off, and screen readers get the full text at once.</p>
+<p><b>Never used for:</b> lists, forms, buttons, errors, dialogs or anything needed to act quickly.</p>
+</article>
+
+<article class="card decision">
+<span class="status done">Decision: notes of the document</span>
+<strong>The explanations in the brand document use the reader's own system font.</strong>
+<p><b>Why:</b> so that they are not mistaken for the app.</p>
+</article>
+
+</div>
+<p>The result is one page with the colors, fonts, sizes, every component with its states and example screens, upright and sideways.</p>
+<a class="final" href="v8.html">Open the final brand document (v8)</a>
+</div>
+</section>
+</main>
 </body>
 </html>
